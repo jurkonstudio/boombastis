@@ -414,7 +414,7 @@
  ],
  "site": {
   "en": {
-   "description": "Free browser tools: image compressor, QR code generator, password generator, word counter, IP & DNS checker, hash generator, JSON formatter, Base64, case converter and more. Private and fast. Your files are never uploaded.",
+   "description": "Free online tools that run in your browser: image compressor, QR code, password generator, word counter, PDF tools and more. Files are never uploaded.",
    "og": "/og.png"
   },
   "id": {

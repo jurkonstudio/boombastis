@@ -99,6 +99,14 @@ The site is plain static files and can be served by any static web server (`pyth
 
 ## Patch notes
 
+### v2.4 (2026-12-05) - SEO pass + Supabase move helper
+- Structured data: WebApplication `name` now uses the full H1 (was "Password", "QR Code", "IP &amp; DNS Checker"); every tool page has a BreadcrumbList (EN pages had none); Organization has a `logo`.
+- Head: `robots` meta with `max-image-preview:large, max-snippet:-1`, `og:image:alt`, `twitter:title` and `twitter:description` on every public page.
+- Titles trimmed to about 60 characters on 8 pages; About/Contact (EN and ID) no longer repeat the brand twice; three short descriptions lengthened; the home description is 150 characters (was 222).
+- Home: card headings are `h3` under the section `h2` (was 41 extra `h2`).
+- Deploy: `pages.yml` no longer publishes `.bak-*`, `docs/`, `supabase/`, `*.sh` and `site.config.json`.
+- Supabase: `supabase/00-setup-semua.sql` (all tables in one file) and `scripts/set-supabase.mjs` (writes URL + anon key to `site.config.json`).
+
 ### v2.3 (2026-11-07) - Indonesian Typing Test + share images
 - New page `/id/tes-kecepatan-mengetik/` (Indonesian words, Indonesian UI strings, FAQPage and BreadcrumbList data). `assets/typing.js` picks the language from `<html lang>`. hreflang pair with `/typing-test/` added in `scripts/build.mjs` (`PAIRS`).
 - Separate leaderboards per language: run `supabase/typing-scores-lang.sql` once BEFORE deploying (adds `lang` column, view `typing_leaderboard` for English and `typing_leaderboard_id` for Indonesian). The English page code is unchanged by the migration.
@@ -205,3 +213,16 @@ Counts page views and shows them at `/admin/` (visitors, unique visitors, sessio
 6. Push to `main` (the workflow runs the build) or run `node scripts/build.mjs`. Open `/admin/` and log in.
 
 With `analytics` empty, no tracker is added to any page. `/admin/` is `noindex`, not in the sitemap and not linked; the real protection is Supabase Auth plus the `is_analytics_admin()` check inside the read functions. Visitors with Do Not Track / Global Privacy Control are not counted, and localhost is ignored. Retention: see the comment at the end of `analytics.sql`.
+
+## Pindah ke Supabase akun sendiri
+
+1. Buat proyek Supabase BARU khusus Boombastis (disarankan terpisah dari proyek lain, lihat catatan di bawah).
+2. SQL Editor: jalankan seluruh isi `supabase/00-setup-semua.sql`.
+3. Authentication > Users > Add user (email + password, auto confirm). Authentication > Sign In / Providers: matikan "Allow new users to sign up" (hanya di proyek khusus Boombastis).
+4. SQL Editor: jalankan `insert into public.analytics_admins (user_id) select id from auth.users where email = 'EMAIL-ADMIN-KAMU' on conflict do nothing;`
+5. Project Settings > API Keys: salin Project URL dan publishable/anon key (bukan secret).
+6. `node scripts/set-supabase.mjs https://xxxx.supabase.co sb_publishable_xxx`
+7. `node scripts/build.mjs && node tests/check.mjs`, commit, push. Buka `/admin/` dan masuk.
+
+Catatan: mematikan "Allow new users to sign up" berlaku untuk seluruh proyek. Jangan lakukan di proyek yang juga dipakai situs lain yang butuh pendaftaran pengguna.
+Skor leaderboard dan data pengunjung lama ada di proyek lama dan tidak ikut pindah; proyek baru mulai kosong.

@@ -37,6 +37,7 @@ jobs:
             --exclude '_site' --exclude '.git' --exclude '.github' \
             --exclude 'src' --exclude 'scripts' --exclude 'tests' --exclude 'data' \
             --exclude '.backup-*' --exclude 'boombastis-redesign-update' \
+            --exclude '.bak-*' --exclude 'docs' --exclude 'supabase' --exclude 'apply-changes.sh' --exclude '*.sh' --exclude 'site.config.json' \
             --exclude 'node_modules' --exclude 'package.json' --exclude 'package-lock.json' \
             --exclude 'README.md' --exclude 'LICENSE-ASSETS.md' --exclude '.gitignore' --exclude '*.zip'
           touch _site/.nojekyll
