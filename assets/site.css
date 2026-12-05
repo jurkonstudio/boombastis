@@ -332,3 +332,27 @@ mark.rx{background:rgba(255,159,10,.45);color:inherit;border-radius:3px;padding:
 .rowf{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .rowf .btn{padding:8px 14px;min-height:40px}
 .pvl{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+
+/* ===== v9: compact cards, popular row, SEO copy, 404 (appended; overrides above) ===== */
+.tc-head{height:68px}
+.tc-ic{top:36px;width:54px;height:54px;border-radius:15px}
+.tc-body{padding:38px 18px 0}
+.tcard .tc-name{font-size:1.1rem;margin:4px 0 0}
+.tcard .tc-sub{font-size:.88rem;margin:0 0 12px}
+.tc-foot{padding:10px 18px}
+.grid{gap:14px}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:680px;margin:14px auto 0}
+.pop span{font-size:.8rem;color:var(--sub);text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.pop a{font-size:.88rem;font-weight:600;color:var(--text);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.pop a:hover,.pop a:focus-visible{border-color:var(--a);color:var(--a)}
+.seo-copy{max-width:760px;margin:56px auto 8px}
+.seo-copy h2{font-size:1.25rem;margin:28px 0 8px;letter-spacing:-.01em}
+.seo-copy h2:first-child{margin-top:0}
+.seo-copy ol.how{padding-left:22px}.seo-copy ol.how li{margin:4px 0}
+.nf{text-align:center;max-width:680px;margin:48px auto 24px}
+.nf-code{font-size:clamp(4rem,16vw,7rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:0;color:#ff3b30}
+.nf h1{margin:8px 0 6px}.nf>p{color:var(--sub)}
+.nf .finder{margin:20px auto 0}
+.nf-home{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px!important}
+.nf-home .tc-btn{text-decoration:none;display:inline-block}

@@ -68,7 +68,7 @@ const T = {
     legal: ["About", "Privacy", "Contact"], copy: "© 2026 " + (CONFIG.studio?.name || "Boombastis") + ". Your files and passwords never leave your browser.",
     themeNames: ["System", "Light", "Dark"],
     cats: { pdf: "PDF Tools", image: "Images", text: "Text & Developer", security: "Security & Privacy", network: "Network & Browser", utility: "Utilities", id: "Bahasa Indonesia" },
-    title: "Boombastis: free online tools that run in your browser",
+    title: "Free Online Tools: PDF, Image, Text & Developer | Boombastis",
   },
   id: {
     skip: "Langsung ke konten", tools: "Semua alat", about: "Tentang", switchTo: "English", switchShort: "EN",
@@ -81,7 +81,7 @@ const T = {
     legal: ["Tentang", "Privasi", "Kontak"], copy: "© 2026 " + (CONFIG.studio?.name || "Boombastis") + ". File dan kata sandi Anda tidak pernah meninggalkan browser.",
     themeNames: ["Sistem", "Terang", "Gelap"],
     cats: { fin: "Keuangan & Pekerjaan", sport: "Olahraga", date: "Tanggal & Waktu", image: "Gambar", dev: "Developer & Data", util: "Utilitas & Keterampilan" },
-    title: "Alat online gratis, privat, dan cepat | Boombastis",
+    title: "Alat Online Gratis: Terbilang, THR, Kompres Foto | Boombastis",
   },
 };
 const LEGAL = { en: ["/about/", "/privacy/", "/contact/"], id: ["/id/tentang/", "/id/privasi/", "/id/kontak/"] };
@@ -199,9 +199,46 @@ function feat(x, t) {
   return `<div class="feat" id="feat" style="--g1:${g1};--g2:${g2}"><span class="feat-lbl">${t.featLbl}</span><div class="feat-in"><span class="feat-ic">${icon(x)}</span><div class="feat-txt"><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></div><a class="tc-btn" href="${x.slug}">${t.open}</a></div></div>`;
 }
 
+// Visible home copy. The same FAQ feeds the FAQPage JSON-LD, so markup always matches what people read.
+const HOME_SEO = {
+  en: {
+    pop: "Popular", popList: ["/pdf-merge/", "/pdf-compress/", "/jpg-to-pdf/", "/image-compressor/", "/qr-code-generator/", "/password-generator/"],
+    h: "Free online tools that never upload your files",
+    intro: "Boombastis is a collection of free online tools for everyday work: merge, split and compress PDF files, compress images, count words, format JSON, generate passwords and QR codes, test your typing speed and more. Every tool runs in your browser, so your files and passwords stay on your device.",
+    howH: "How it works", how: ["Pick a tool. Search above or choose a category.", "Add your file or text. It is processed on your device.", "Download or copy the result. No account, no watermark."],
+    faqH: "Frequently asked questions",
+    faq: [
+      ["Are Boombastis tools really free?", "Yes. Every tool is free to use, with no signup and no watermark. The site is supported by advertising."],
+      ["Are my files uploaded to a server?", "No. PDF, image, text and security tools run in your browser, so files and passwords stay on your device. A tool that must reach the network, such as the IP & DNS Checker, says so on its page."],
+      ["Can I use Boombastis offline?", "Most tools keep working offline after your first visit, and you can install Boombastis to your home screen like an app."],
+      ["Which languages are supported?", "English and Bahasa Indonesia. Indonesian tools such as Kalkulator THR and Terbilang are listed under the Bahasa Indonesia category."],
+    ],
+  },
+  id: {
+    pop: "Populer", popList: ["/id/kompres-foto/", "/id/kalkulator-thr/", "/id/terbilang/", "/id/hitung-umur/", "/id/pace-lari/", "/id/json-csv/"],
+    h: "Alat online gratis yang tidak mengunggah file Anda",
+    intro: "Boombastis adalah kumpulan alat online gratis untuk keperluan sehari-hari: terbilang angka ke huruf, kalkulator THR, hitung pace lari, hitung umur, kompres foto, konversi JSON ke CSV, dan tes kecepatan mengetik. Semua berjalan di browser, jadi file dan data Anda tetap di perangkat sendiri.",
+    howH: "Cara memakainya", how: ["Pilih alat. Cari di atas atau pilih kategori.", "Masukkan angka, teks, atau file. Diproses di perangkat Anda.", "Salin atau unduh hasilnya. Tanpa akun, tanpa watermark."],
+    faqH: "Pertanyaan yang sering diajukan",
+    faq: [
+      ["Apakah alat Boombastis benar-benar gratis?", "Ya. Semua alat gratis dipakai, tanpa daftar dan tanpa watermark. Situs ini didukung oleh iklan."],
+      ["Apakah file saya diunggah ke server?", "Tidak. Alat foto, teks, dan hitung-hitungan berjalan di browser, sehingga file dan data tetap di perangkat Anda."],
+      ["Bisakah dipakai tanpa internet?", "Sebagian besar alat tetap bisa dipakai tanpa internet setelah kunjungan pertama, dan Boombastis bisa dipasang di layar utama seperti aplikasi."],
+      ["Apakah ada alat berbahasa Inggris?", "Ada. Alat PDF, QR code, password, dan lainnya tersedia di versi English, dan bisa dibuka dari tautan English di pojok atas."],
+    ],
+  },
+};
+const HOME_RANK = { pdf: 0, image: 1, security: 2, text: 3, network: 4, utility: 5 };
+
 function homeBody(lang) {
-  const t = T[lang];
-  const list = data.tools.filter((x) => (lang === "id" ? x.lang === "id" : true));
+  const t = T[lang], S = HOME_SEO[lang];
+  const base = data.tools.filter((x) => (lang === "id" ? x.lang === "id" : true));
+  // English home: PDF tools first (highest demand), Indonesian-only tools last. Card codes (BB-001...) keep their original numbers.
+  const list = lang === "en" ? [...base].sort((a, b) => (HOME_RANK[a.cats[0]] ?? 9) - (HOME_RANK[b.cats[0]] ?? 9)) : base;
+  const num = new Map(base.map((x, i) => [x.slug, i]));
+  const bySlug = new Map(data.tools.map((x) => [x.slug, x]));
+  const pop = S.popList.map((u) => bySlug.get(u)).filter(Boolean);
+  const star = lang === "en" ? bySlug.get("/pdf-merge/") || list[0] : list[0];
   const keys = Object.keys(t.cats);
   const used = keys.filter((k) => list.some((x) => catsOf(x, t).includes(k)));
   const chips = `<button class="chip" type="button" data-cat="all" aria-pressed="true">${t.all}</button>` + used.map((k) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="false">${t.cats[k]}</button>`).join("");
@@ -210,14 +247,17 @@ function homeBody(lang) {
 <form class="finder" id="finder" role="search" data-lbl-one="${t.one}" data-lbl-many="${t.many}" data-lbl-fav="${t.fav}" data-nofav="${esc(t.noFav)}">
 <svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
 <label class="sr" for="q">${t.search}</label><input id="q" type="search" name="q" placeholder="${t.ph}" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">Ctrl K</kbd><button class="go" type="submit">${t.go}</button></form>
-${feat(list[0], t)}<p class="also" id="also"></p></section>
+${feat(star, t)}<nav class="pop" aria-label="${S.pop}"><span>${S.pop}</span>${pop.map((x) => `<a href="${x.slug}">${esc(x.name)}</a>`).join("")}</nav><p class="also" id="also"></p></section>
 <section id="tools" class="catalog" aria-label="${t.tools}">
 <h2 class="sec-h">${t.meet}</h2>
 <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>
 <div class="bar"><span id="count" role="status" aria-live="polite">${list.length} ${t.many}</span><button class="favonly" id="favOnly" type="button" aria-pressed="false">${t.fav}</button></div>
-<div class="grid">${list.map((x, i) => card(x, t, i)).join("")}</div>
+<div class="grid">${list.map((x) => card(x, t, num.get(x.slug))).join("")}</div>
 <div class="empty" id="empty" hidden><h2>${t.none}</h2><p id="emptyMsg">${t.noneSub}</p><button class="btn alt" id="reset" type="button">${t.clear}</button></div>
 </section>
+<section class="seo-copy about on" aria-labelledby="whyH"><h2 id="whyH">${S.h}</h2><p>${esc(S.intro)}</p>
+<h2>${S.howH}</h2><ol class="how">${S.how.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+<h2>${S.faqH}</h2>${S.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <dialog class="dlg" id="dlg" aria-labelledby="dlgName"><div class="dlg-side"><span class="dlg-ic" id="dlgIc"></span><h2 id="dlgName"></h2><a class="tc-btn dlg-open" id="dlgOpen" href="#">${t.open}</a><button class="dlg-copy" id="dlgCopy" type="button" data-ok="${lang === "id" ? "Tautan disalin" : "Link copied"}">${lang === "id" ? "Salin tautan" : "Copy link"}</button></div><div class="dlg-main"><button class="dlg-x" id="dlgX" type="button" aria-label="${lang === "id" ? "Tutup" : "Close"}">×</button><p class="dlg-k">${lang === "id" ? "Ringkasan" : "Summary"}</p><p class="dlg-sum" id="dlgSum"></p><p class="dlg-k">${lang === "id" ? "Cara kerja" : "How it works"}</p><ul class="dlg-ul"><li>${lang === "id" ? "Berjalan di browser kamu" : "Runs in your browser"}</li><li>${lang === "id" ? "File tidak pernah diunggah" : "Files are never uploaded"}</li><li>${lang === "id" ? "Gratis, tanpa akun" : "Free, no account"}</li></ul><p class="dlg-k" id="dlgCode"></p></div></dialog>`;
 }
 
@@ -228,7 +268,12 @@ function homeMeta(lang) {
     ? { "@context": "https://schema.org", "@type": "WebSite", name: "Boombastis", url: ORIGIN + url, inLanguage: "id" }
     : { "@context": "https://schema.org", "@type": "WebSite", name: "Boombastis", url: ORIGIN + url, inLanguage: "en",
         potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: ORIGIN + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" } };
-  return { url, lang, title: T[lang].title, description: s.description, og: s.og, ld: [JSON.stringify(ld), ...(ORG ? [orgLd()] : [])], scripts: [] };
+  const S = HOME_SEO[lang];
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: S.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const items = data.tools.filter((x) => (lang === "id" ? x.lang === "id" : true));
+  const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: lang === "id" ? "Alat online Boombastis" : "Boombastis online tools", numberOfItems: items.length,
+    itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: ORIGIN + x.slug, name: x.name })) };
+  return { url, lang, title: T[lang].title, description: s.description, og: s.og, ld: [JSON.stringify(ld), JSON.stringify(faq), JSON.stringify(itemList), ...(ORG ? [orgLd()] : [])], scripts: [] };
 }
 
 // ---------- fragments ----------
@@ -277,6 +322,37 @@ for (const f of walk("src/pages")) {
     body = `<nav class="crumbs" aria-label="${t.crumbs}"><a href="${home}">${t.home}</a><span aria-hidden="true">/</span><span aria-current="page">${h1}</span></nav>\n<div class="tool-layout">\n${body}\n</div>`;
   } else body = `<div class="prose">\n${body}\n</div>`;
   emit(p, page(p, body, { wide: isTool }));
+}
+
+// ---------- 404 page: same header/footer/theme as the site, with search and popular tools (noindex, not in sitemap) ----------
+{
+  const nf = { url: "/404.html", lang: "en", title: "Page not found | Boombastis", description: "This page does not exist. Search Boombastis tools or pick a popular one.", og: "/og.png", ld: [], scripts: [] };
+  const popular = HOME_SEO.en.popList.map((u) => data.tools.find((x) => x.slug === u)).filter(Boolean);
+  const body = `<section class="nf on"><p class="nf-code" aria-hidden="true">404</p><h1>Page not found</h1><p>The page may have moved or the link is wrong. Search for a tool or open one below.</p>
+<form class="finder" action="/" method="get" role="search"><svg class="mag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr" for="q">Search tools</label><input id="q" type="search" name="q" placeholder="Search tools, e.g. merge pdf" autocomplete="off" enterkeyhint="search"><button class="go" type="submit">Find tool</button></form>
+<nav class="pop" aria-label="Popular"><span>Popular</span>${popular.map((x) => `<a href="${x.slug}">${esc(x.name)}</a>`).join("")}</nav>
+<p class="nf-home"><a class="tc-btn" href="/">Back to all tools</a> <a class="tc-btn alt" href="/id/">Alat dalam Bahasa Indonesia</a></p></section>`;
+  const html = page(nf, body, { cls: "nf-page" })
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex,follow">');
+  fs.writeFileSync(path.join(ROOT, "404.html"), html);
+}
+
+// ---------- web app manifest (installable PWA, with home-screen shortcuts) ----------
+{
+  const sc = [["/pdf-merge/", "Merge PDF"], ["/pdf-compress/", "Compress PDF"], ["/image-compressor/", "Image Compressor"], ["/id/kalkulator-thr/", "Kalkulator THR"]];
+  fs.writeFileSync(path.join(ROOT, "site.webmanifest"), JSON.stringify({
+    id: "/", name: "Boombastis: free online tools", short_name: "Boombastis",
+    description: "Free online tools that run in your browser: PDF, images, text, security and more. Files are never uploaded.",
+    lang: "en", dir: "ltr", start_url: "/", scope: "/", display: "standalone", orientation: "any",
+    background_color: "#0b0b0d", theme_color: "#ff3b30", categories: ["utilities", "productivity"],
+    icons: [
+      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/brand/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+    shortcuts: sc.map(([url, name]) => ({ name, short_name: name, url, icons: [{ src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }] })),
+  }) + "\n");
 }
 
 // ---------- admin dashboard (not in sitemap, noindex, not linked from the site) ----------
