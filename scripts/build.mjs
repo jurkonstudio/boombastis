@@ -153,6 +153,7 @@ function footer(p) {
   const otherTools = data.tools.filter((x) => x.lang !== p.lang);
   return `<footer class="foot"><div class="foot-in">
 <div class="foot-col"><b>${t.footTools}</b>${mine.map(link).join("")}</div>
+${p.lang === "en" ? `<div class="foot-col"><b>Categories</b>${[["/pdf-tools/","PDF Tools"],["/image-tools/","Image Tools"],["/developer-tools/","Developer Tools"],["/text-tools/","Text Tools"],["/security-tools/","Password & Privacy"]].map(([u,n]) => `<a href="${u}">${n}</a>`).join("")}</div>` : ""}
 <div class="foot-col"><b>${t.footId}</b>${otherTools.map(link).join("")}</div>
 <div class="foot-col"><b>${t.footCo}</b>${t.legal.map((n, i) => `<a href="${L[i]}">${n}</a>`).join("")}</div>
 </div><p class="copy">${t.copy}</p></footer>`;

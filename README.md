@@ -99,6 +99,11 @@ The site is plain static files and can be served by any static web server (`pyth
 
 ## Patch notes
 
+### v2.5 (2026-12-06) - Category hubs + Supabase moved to the GoWithDME project
+- New hub pages `/pdf-tools/`, `/image-tools/`, `/developer-tools/`, `/text-tools/`, `/security-tools/` (intro text, tool list, common tasks, FAQ, CollectionPage + ItemList data). Linked from a new "Categories" footer column on English pages. Sources: `src/pages/<hub>/index.html`.
+- 14 page titles trimmed to 61 characters or fewer so they are not cut off in search results.
+- Supabase: leaderboard and analytics now use the GoWithDME project with `bb_` prefixed objects (`bb_page_views`, `bb_game_scores`, `bb_typing_scores`, `bb_track_view`, views `bb_*_leaderboard`). Traffic stats are read in admin.gowithdme.com > Statistik > Toola.
+
 ### v2.4 (2026-12-05) - SEO pass + Supabase move helper
 - Structured data: WebApplication `name` now uses the full H1 (was "Password", "QR Code", "IP &amp; DNS Checker"); every tool page has a BreadcrumbList (EN pages had none); Organization has a `logo`.
 - Head: `robots` meta with `max-image-preview:large, max-snippet:-1`, `og:image:alt`, `twitter:title` and `twitter:description` on every public page.
