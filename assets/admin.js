@@ -180,7 +180,7 @@
   function refresh() {
     if (loading) return; loading = true;
     var a = rangeArgs(), btn = $("bRef"); btn.disabled = true; $("eDash").textContent = "";
-    Promise.all([rpc("analytics_summary", a), rpc("analytics_recent", { p_limit: 50 })]).then(function (r) {
+    Promise.all([rpc("bb_analytics_summary", a), rpc("bb_analytics_recent", { p_limit: 50 })]).then(function (r) {
       render(r[0], a.p_bucket); feed(r[1]);
       $("upd").textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID");
     }).catch(function (e) {

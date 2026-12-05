@@ -15,7 +15,7 @@ var ref="";try{if(document.referrer){var r=new URL(document.referrer);if(r.hostn
 var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 var body=JSON.stringify({p_vid:vid,p_sid:sid,p_path:location.pathname.slice(0,200),p_referrer:ref||null,p_lang:(navigator.language||"").slice(0,12)||null,p_tz:tz||null,p_device:device,p_browser:browser,p_os:os});
 var hd={"Content-Type":"application/json",apikey:A.key};if(A.key.indexOf("sb_")!==0)hd.Authorization="Bearer "+A.key;
-function send(){fetch(A.url+"/rest/v1/rpc/track_view",{method:"POST",headers:hd,body:body,keepalive:true}).catch(function(){})}
+function send(){fetch(A.url+"/rest/v1/rpc/bb_track_view",{method:"POST",headers:hd,body:body,keepalive:true}).catch(function(){})}
 if(document.visibilityState==="prerender"){document.addEventListener("visibilitychange",send,{once:true})}else send();
 }catch(e){}
 })();

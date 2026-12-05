@@ -30,7 +30,7 @@ P.addEventListener("contextmenu",function(e){e.preventDefault()});
 $("cpsRestart").onclick=function(){reset();P.focus({preventScroll:true})};
 $("cpsModes").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dur=parseInt(b.getAttribute("data-d"),10);
 [].forEach.call($("cpsModes").children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});reset();board()});
-function board(){GB.board({view:"cps_leaderboard",mode:dur,dir:"desc",box:$("cpsBoard"),list:$("cpsList"),msg:$("cpsBoardMsg"),fmt:function(n){return fmt(n)+" CPS"}});$("cpsBoardMode").textContent=dur+" s"}
+function board(){GB.board({view:"bb_cps_leaderboard",mode:dur,dir:"desc",box:$("cpsBoard"),list:$("cpsList"),msg:$("cpsBoardMsg"),fmt:function(n){return fmt(n)+" CPS"}});$("cpsBoardMode").textContent=dur+" s"}
 $("cpsSend").onclick=function(){if(!last)return;var btn=this;
 GB.send({game:"cps",mode:last.dur,score:last.cps,name:$("cpsName").value,btn:btn,msg:$("cpsMsg"),onok:function(){btn.hidden=true;board()}})};
 reset();board();

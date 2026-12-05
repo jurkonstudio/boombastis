@@ -30,7 +30,7 @@ P.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.butto
 P.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press(e)}else if(e.key==="Escape"){e.preventDefault();reset()}});
 P.addEventListener("contextmenu",function(e){e.preventDefault()});
 $("rtRestart").onclick=function(){reset();P.focus({preventScroll:true})};
-function board(){GB.board({view:"reaction_leaderboard",mode:ROUNDS,dir:"asc",box:$("rtBoard"),list:$("rtList"),msg:$("rtBoardMsg"),fmt:function(n){return Math.round(n)+" ms"}})}
+function board(){GB.board({view:"bb_reaction_leaderboard",mode:ROUNDS,dir:"asc",box:$("rtBoard"),list:$("rtList"),msg:$("rtBoardMsg"),fmt:function(n){return Math.round(n)+" ms"}})}
 $("rtSend").onclick=function(){if(!last)return;var btn=this;
 GB.send({game:"reaction",mode:ROUNDS,score:last.avg,name:$("rtName").value,btn:btn,msg:$("rtNote"),onok:function(){btn.hidden=true;board()}})};
 reset();board();

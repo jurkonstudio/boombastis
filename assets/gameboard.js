@@ -16,7 +16,7 @@ o.msg.textContent=rows.length?"":S.none})
 function send(o){var n=String(o.name).trim().replace(/\s+/g," ");
 if(!/^[A-Za-z0-9 _-]{2,16}$/.test(n)){o.msg.textContent=S.bad;return}
 o.btn.disabled=true;o.msg.textContent=S.send;
-fetch(SB.url+"/rest/v1/game_scores",{method:"POST",headers:hdr({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify({game:o.game,mode:o.mode,name:n,score:o.score})})
+fetch(SB.url+"/rest/v1/bb_game_scores",{method:"POST",headers:hdr({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify({game:o.game,mode:o.mode,name:n,score:o.score})})
 .then(function(r){if(!r.ok)throw r.status;store("bb_gm_name",n);o.msg.textContent=S.ok;o.onok()})
 .catch(function(c){o.btn.disabled=false;o.msg.textContent=(c===429||c===400)?S.rej:S.err})}
 window.BB_GB={ok:ok,board:board,send:send,store:store,name:function(){return store("bb_gm_name")||store("bb_tt_name")||""}};
