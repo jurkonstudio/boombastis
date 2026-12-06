@@ -151,6 +151,16 @@
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"engagement-rate\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z\" fill=\"currentColor\" fill-opacity=\".16\"/></svg>"
   },
   {
+   "slug": "/id/tes-kepribadian/",
+   "lang": "id",
+   "cats": [
+    "util"
+   ],
+   "name": "Tes Kepribadian Big Five",
+   "desc": "20 soal Mini-IPIP, hasil lima sifat tanpa label tipe.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"tes-kepribadian\"><circle cx=\"12\" cy=\"12\" r=\"8.500\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M8.500 14.500c1 1.200 2.200 1.800 3.500 1.800s2.500-.6 3.500-1.800M9 10h.01M15 10h.01\"/></svg>"
+  },
+  {
    "slug": "/id/hitung-umur/",
    "lang": "id",
    "cats": [
