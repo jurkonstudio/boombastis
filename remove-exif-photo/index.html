@@ -1,110 +1,310 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cek Lokasi Tersembunyi di Foto & Hapus EXIF | Boombastis</title>
-<meta name="description" content="Cek apakah foto kamu menyimpan lokasi GPS, jam, dan tipe HP. Hapus EXIF dan metadata foto 100% di browser, tanpa upload. Aman sebelum upload ke Instagram, WA, dan marketplace.">
-<link rel="canonical" href="https://boombastis.gowithdme.com/remove-exif-photo/">
-<style>
-body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:20px auto;padding:0 14px;line-height:1.5}
-a{color:#0000EE}
-h1{font-size:24px}
-.small{color:#555;font-size:13px}
-.skip{position:absolute;left:-9999px}
-.skip:focus{position:static;background:#ffffcc;padding:8px}
-.drop{display:block;border:2px dashed #000;padding:22px;text-align:center;margin-top:16px;cursor:pointer;background:#f9f9f9}
-input[type=file]{display:none}
-button{width:100%;padding:12px;background:#0000EE;color:#fff;border:none;font-size:16px;cursor:pointer;margin-top:12px}
-.box{border:1px solid #000;padding:14px;margin-top:16px;display:none}
-.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #ccc;font-size:14px}
-.bahaya{background:#ffe0e0;padding:10px;border:1px solid red}
-.aman{background:#e0ffe0;padding:10px;border:1px solid green}
-img{max-width:100%;margin-top:10px;border:1px solid #ccc}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapus Data EXIF - Privacy Tools</title>
+    
+    <!-- WAJIB 1: Meta Description -->
+    <meta name="description" content="Hapus data EXIF (lokasi, kamera, dll) dari foto kamu secara instan dan aman. 100% berjalan di browser tanpa upload ke server.">
+    
+    <!-- WAJIB 2: Canonical Link -->
+    <link rel="canonical" href="boombastis.gowithdme.com">
+
+    <style>
+        /* CSS RESET & VARIABEL */
+        :root {
+            --bg-color: #f4f4f0;
+            --text-color: #111;
+            --border-color: #111;
+            --accent-color: #ff5722;
+            --font-main: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WAJIB 3: Skip to Content */
+        a.skip {
+            position: absolute;
+            left: -10000px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            background: var(--accent-color);
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 999;
+        }
+
+        a.skip:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            display: block;
+            text-align: center;
+        }
+
+        /* LAYOUT */
+        header {
+            border-bottom: 3px solid var(--border-color);
+            padding: 2rem 1rem;
+            text-align: center;
+            background: #fff;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* WAJIB 3: Main ID */
+        main#main {
+            flex: 1;
+            padding: 2rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tool-container {
+            border: 3px solid var(--border-color);
+            background: #fff;
+            padding: 1.5rem;
+            box-shadow: 6px 6px 0px var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #888;
+            padding: 3rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent-color);
+            background: #ffe0d4;
+        }
+
+        .upload-area p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            background: var(--border-color);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .preview-area {
+            display: none;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .preview-area img {
+            max-width: 100%;
+            max-height: 300px;
+            border: 2px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #2e7d32;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 3px solid var(--border-color);
+            font-size: 0.8rem;
+            background: #fff;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .tool-container { padding: 1rem; box-shadow: 4px 4px 0px var(--border-color); }
+            .upload-area { padding: 2rem 1rem; }
+        }
+    </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<a href="/">← Boombastis</a>
-<main id="main">
-<h1>Cek Lokasi Tersembunyi di Foto Kamu</h1>
-<p class="small">Pilih foto dari galeri. File tidak di-upload, semua diproses di HP kamu.</p>
-<label class="drop" for="file">
-<b>👆 KLIK DI SINI UNTUK PILIH FOTO</b><br>
-<span class="small">JPG, PNG - dari galeri / kamera</span><br>
-<span class="small" id="statusPilih" style="color:blue;font-weight:bold"></span>
-</label>
-<input type="file" id="file" accept="image/*">
-<div class="box" id="hasil">
-<div id="statusBox"></div>
-<img id="preview" alt="Preview foto yang dipilih">
-<div style="margin-top:12px">
-<div class="row"><span>Nama File</span><b id="rNama"></b></div>
-<div class="row"><span>Ukuran File</span><b id="rUkuran"></b></div>
-<div class="row"><span>Dimensi</span><b id="rDimensi"></b></div>
-<div class="row"><span>Terakhir Diubah</span><b id="rTanggal"></b></div>
-<div class="row"><span>Kemungkinan Ada GPS / EXIF</span><b id="rGps"></b></div>
-</div>
-<p class="small" id="rPenjelasan"></p>
-<button onclick="bersihkan()">Hapus Lokasi & Metadata → Download Foto Bersih</button>
-</div>
-</main>
-<script>
-let imgObj=null;
-let input=document.getElementById('file');
-input.addEventListener('change', function(){
-  let f=input.files[0];
-  if(!f){ alert("Foto belum kepilih, coba lagi beb"); return; }
-  document.getElementById('statusPilih').textContent="File dipilih: "+f.name+" - lagi dicek...";
-  let url=URL.createObjectURL(f);
-  let img=new Image();
-  img.onload=function(){
-    imgObj=img;
-    document.getElementById('hasil').style.display='block';
-    document.getElementById('preview').src=url;
-    document.getElementById('rNama').textContent=f.name;
-    document.getElementById('rUkuran').textContent=(f.size/1024).toFixed(1)+" KB";
-    document.getElementById('rDimensi').textContent=img.naturalWidth+" x "+img.naturalHeight+" px";
-    document.getElementById('rTanggal').textContent=new Date(f.lastModified).toLocaleString('id-ID');
-    let reader=new FileReader();
-    reader.onload=function(){
-      let txt=""; try{ txt=new TextDecoder().decode(reader.result); }catch(e){}
-      let ada=txt.includes("Exif")||txt.includes("GPS")||txt.includes("Canon")||txt.includes("NIKON")||txt.includes("Xiaomi")||txt.includes("iPhone")||txt.includes("Samsung");
-      let st=document.getElementById('statusBox');
-      if(ada){
-        st.className='bahaya';
-        st.innerHTML="<b>⚠️ BAHAYA: Kemungkinan ada data tersembunyi!</b><br>Jangan langsung upload foto ini.";
-        document.getElementById('rGps').textContent="KEMUNGKINAN ADA";
-        document.getElementById('rGps').style.color="red";
-        document.getElementById('rPenjelasan').textContent="Foto ini masih bawa info lokasi / HP kamu.";
-      } else {
-        st.className='aman';
-        st.innerHTML="<b>✅ AMAN: Tidak terdeteksi metadata berbahaya.</b>";
-        document.getElementById('rGps').textContent="TIDAK TERDETEKSI";
-        document.getElementById('rGps').style.color="green";
-        document.getElementById('rPenjelasan').textContent="Foto ini kemungkinan sudah pernah di-screenshot / dari WA, jadi metadata-nya hilang.";
-      }
-      document.getElementById('statusPilih').textContent="Selesai dicek: "+f.name;
-      document.getElementById('hasil').scrollIntoView({behavior:"smooth"});
-    };
-    reader.readAsArrayBuffer(f.slice(0,200000));
-  };
-  img.onerror=function(){ alert("File ini bukan foto / rusak, coba foto lain ya beb"); };
-  img.src=url;
-});
-function bersihkan(){
-  if(!imgObj){ alert("Pilih foto dulu beb"); return; }
-  let canvas=document.createElement('canvas');
-  canvas.width=imgObj.naturalWidth; canvas.height=imgObj.naturalHeight;
-  let ctx=canvas.getContext('2d'); ctx.drawImage(imgObj,0,0);
-  canvas.toBlob(function(blob){
-    let a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download="foto-bersih-boombastis.jpg";
-    document.body.appendChild(a); a.click(); a.remove();
-    alert("Berhasil! Foto bersih sudah ter-download.");
-  },'image/jpeg',0.92);
-}
-</script>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header>
+        <h1>EXIF Remover</h1>
+        <p>Bersihkan metadata foto (GPS, kamera, dll) sebelum di-share.</p>
+    </header>
+
+    <main id="main">
+        <div class="tool-container">
+            <div class="upload-area" id="dropZone">
+                <p>Klik di sini atau Tarik & Lepas Foto</p>
+                <span style="font-size: 0.8rem; color: #555;">Mendukung JPG, PNG (Tanpa Upload ke Server)</span>
+            </div>
+            
+            <input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp">
+
+            <div class="preview-area" id="previewArea">
+                <img id="imagePreview" src="" alt="Preview">
+                <br>
+                <button class="btn" id="downloadBtn">Download Foto Bersih</button>
+                <div class="status" id="statusText">✅ EXIF berhasil dihapus!</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>100% Private. Diproses langsung di HP kamu.</p>
+    </footer>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewArea = document.getElementById('previewArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const statusText = document.getElementById('statusText');
+
+        let cleanedFileName = 'cleaned-photo.jpg';
+
+        // Trigger file input saat drop zone diklik
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        // Handle Drag & Drop events
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.add('dragover'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => dropZone.classList.remove('dragover'), false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+            if (files.length > 0) handleFile(files[0]);
+        });
+
+        // Handle Input File
+        fileInput.addEventListener('change', function() {
+            if (this.files.length > 0) handleFile(this.files[0]);
+        });
+
+        // Fungsi Utama Pemrosesan Gambar
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Tolong pilih file gambar (JPG/PNG)!');
+                return;
+            }
+
+            // Siapkan nama file baru
+            const originalName = file.name;
+            const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
+            cleanedFileName = `${nameWithoutExt}-noexif.jpg`;
+
+            // Baca file sebagai Data URL
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Gambar ke Canvas (Proses ini otomatis membuang semua EXIF)
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+
+                    // Isi background putih (jaga-jaga kalau file PNG transparan)
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Gambar ulang
+                    ctx.drawImage(img, 0, 0);
+
+                    // Convert kembali ke format JPEG/PNG
+                    const cleanDataUrl = canvas.toDataURL('image/jpeg', 0.90);
+
+                    // Tampilkan Preview
+                    imagePreview.src = cleanDataUrl;
+                    previewArea.style.display = 'block';
+                    statusText.style.display = 'block';
+                    downloadBtn.disabled = false;
+
+                    // Set fungsi tombol download
+                    downloadBtn.onclick = function() {
+                        const a = document.createElement('a');
+                        a.href = cleanDataUrl;
+                        a.download = cleanedFileName;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                    };
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
 </body>
 </html>
