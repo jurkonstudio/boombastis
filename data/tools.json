@@ -141,6 +141,16 @@
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"pace-lari\"><circle cx=\"12\" cy=\"13.500\" r=\"7.500\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M12 13.500V9M9.500 3.500h5M12 3.500V6M18.200 7l1.300-1.300\"/></svg>"
   },
   {
+   "slug": "/id/engagement-rate/",
+   "lang": "id",
+   "cats": [
+    "util"
+   ],
+   "name": "Kalkulator Engagement Rate",
+   "desc": "Hitung ER per followers atau views dan target interaksi.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"engagement-rate\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z\" fill=\"currentColor\" fill-opacity=\".16\"/></svg>"
+  },
+  {
    "slug": "/id/hitung-umur/",
    "lang": "id",
    "cats": [
