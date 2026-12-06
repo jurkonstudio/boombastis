@@ -88,6 +88,9 @@ Indonesian-language pages with their own hub at `/id/`, grouped by category. Log
 | Hitung Umur dan Selisih Tanggal (plus weton) | `/id/hitung-umur/` | Tanggal & Waktu |
 | Kompres Foto ke Ukuran KB | `/id/kompres-foto/` | Gambar |
 | Konverter JSON ke CSV / CSV ke JSON | `/id/json-csv/` | Developer & Data |
+| Kalkulator Gaji Bersih (BPJS + PPh 21 TER) | `/id/kalkulator-gaji-bersih/` | Keuangan |
+| Hitung Weton dan Weton Jodoh | `/id/hitung-weton/` | Tanggal & Waktu |
+| Pembuat Kwitansi (terbilang, cetak/PDF) | `/id/pembuat-kwitansi/` | Keuangan |
 
 The English home page is now grouped into categories and links to the Indonesian section.
 
@@ -98,6 +101,12 @@ connection. Bump `VERSION` in `sw.js` and add new tool URLs to `PRECACHE` on eve
 The site is plain static files and can be served by any static web server (`python3 -m http.server`).
 
 ## Patch notes
+
+### v2.6 (2026-12-06) - Tiga alat Indonesia baru
+- `/id/kalkulator-gaji-bersih/` (`assets/gaji.js`): JHT 2%, JP 1% (batas upah bisa diubah), BPJS Kesehatan 1%, PPh 21 TER A/B/C (PP 58/2023) untuk Jan-Nov dan hitung ulang Pasal 17 untuk Desember, opsi NPWP, PPh 21 DTP. Tabel TER dan batas JP perlu dicek ulang tiap ada perubahan aturan (JP berubah tiap Maret).
+- `/id/hitung-weton/` (`assets/weton.js`): weton, neptu, wetonan berikutnya, weton jodoh (sisa bagi 8), opsi lahir sesudah Maghrib.
+- `/id/pembuat-kwitansi/` (`assets/kwitansi.js`): memakai `terbilang.js`, kotak meterai otomatis di atas Rp5.000.000, cetak/Simpan PDF lewat jendela cetak (CSS `@media print` di `site.css`).
+- Ikon, gambar share, entri `data/tools.json`, teks hub `/id/`, tautan alat terkait; `tests/check.mjs` melewati `terbilang.js` (pustaka bersama).
 
 ### v2.5 (2026-12-06) - Category hubs + Supabase moved to the GoWithDME project
 - New hub pages `/pdf-tools/`, `/image-tools/`, `/developer-tools/`, `/text-tools/`, `/security-tools/` (intro text, tool list, common tasks, FAQ, CollectionPage + ItemList data). Linked from a new "Categories" footer column on English pages. Sources: `src/pages/<hub>/index.html`.

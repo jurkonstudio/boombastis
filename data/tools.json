@@ -410,6 +410,36 @@
    "name": "Unit Converter",
    "desc": "Convert length, weight, volume, temperature, speed and more.",
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"unit-converter\"><path d=\"M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3\"/></svg>"
+  },
+  {
+   "slug": "/id/kalkulator-gaji-bersih/",
+   "lang": "id",
+   "cats": [
+    "fin"
+   ],
+   "name": "Kalkulator Gaji Bersih",
+   "desc": "Hitung take home pay setelah BPJS dan PPh 21 TER.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"kalkulator-gaji-bersih\"><rect x=\"3.500\" y=\"6.500\" width=\"17\" height=\"12.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M15.500 14.500h2.500M7 6.500l8-2.500 1 2.500\"/></svg>"
+  },
+  {
+   "slug": "/id/hitung-weton/",
+   "lang": "id",
+   "cats": [
+    "date"
+   ],
+   "name": "Hitung Weton dan Cek Weton Jodoh",
+   "desc": "Cari weton, neptu, dan weton jodoh dari tanggal lahir.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"hitung-weton\"><rect x=\"3.500\" y=\"5\" width=\"17\" height=\"15.500\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M3.500 10h17M8 3v4M16 3v4\"/><path d=\"M13.500 12.500a3 3 0 1 0 1.500 5 3.500 3.500 0 0 1-1.500-5z\"/></svg>"
+  },
+  {
+   "slug": "/id/pembuat-kwitansi/",
+   "lang": "id",
+   "cats": [
+    "fin"
+   ],
+   "name": "Pembuat Kwitansi Online",
+   "desc": "Buat kwitansi dengan terbilang, cetak atau simpan PDF.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"pembuat-kwitansi\"><path d=\"M6.500 3.500h11v17l-2-1.500-1.800 1.500-1.700-1.500-1.700 1.500L8.500 19l-2 1.500z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M9.500 8.500h5M9.500 12h5M9.500 15.500h2.500\"/></svg>"
   }
  ],
  "site": {
@@ -418,7 +448,7 @@
    "og": "/og.png"
   },
   "id": {
-   "description": "Kumpulan alat online gratis dalam bahasa Indonesia: terbilang, kalkulator THR, pace lari, hitung umur, kompres foto, konverter JSON CSV. Berjalan di browser.",
+   "description": "Kumpulan alat online gratis dalam bahasa Indonesia: kalkulator gaji bersih, THR, hitung weton, pembuat kwitansi, terbilang, kompres foto. Berjalan di browser.",
    "og": "/og/id.jpg"
   }
  }
