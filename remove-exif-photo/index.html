@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cek Lokasi Tersembunyi di Foto & Hapus EXIF Online Gratis | Boombastis</title>
-<meta name="description" content="Cek apakah foto kamu menyimpan lokasi GPS, jam, dan tipe HP. Hapus EXIF & metadata foto 100% di browser, tanpa upload.">
+<title>Cek Lokasi Tersembunyi di Foto & Hapus EXIF | Boombastis</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:20px auto;padding:0 14px;line-height:1.5;background:#fff;color:#000}
+body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:20px auto;padding:0 14px;line-height:1.5}
 a{color:#0000EE}
 h1{font-size:24px}
 .small{color:#555;font-size:13px}
-.drop{border:2px dashed #000;padding:22px;text-align:center;margin-top:16px;cursor:pointer}
+.drop{display:block;border:2px dashed #000;padding:22px;text-align:center;margin-top:16px;cursor:pointer;background:#f9f9f9}
 input[type=file]{display:none}
 button{width:100%;padding:12px;background:#0000EE;color:#fff;border:none;font-size:16px;cursor:pointer;margin-top:12px}
 .box{border:1px solid #000;padding:14px;margin-top:16px;display:none}
@@ -18,17 +17,20 @@ button{width:100%;padding:12px;background:#0000EE;color:#fff;border:none;font-si
 .bahaya{background:#ffe0e0;padding:10px;border:1px solid red}
 .aman{background:#e0ffe0;padding:10px;border:1px solid green}
 img{max-width:100%;margin-top:10px;border:1px solid #ccc}
-footer{margin-top:30px;font-size:12px;color:#666;border-top:1px solid #ccc;padding-top:10px}
 </style>
 </head>
 <body>
 <a href="/">← Boombastis</a>
 <h1>Cek Lokasi Tersembunyi di Foto Kamu</h1>
-<p class="small">Foto dari HP biasanya nyimpen lokasi GPS, jam, & tipe HP kamu. Cek di sini sebelum upload ke Instagram / WA / jualan online. File tidak di-upload, semua diproses di HP kamu.</p>
-<div class="drop" onclick="document.getElementById('file').click()">
-<b>Klik di sini / Drop foto kamu</b><br><span class="small">JPG, PNG - maks 20MB</span>
+<p class="small">Pilih foto dari galeri. File tidak di-upload, semua diproses di HP kamu.</p>
+
+<label class="drop" for="file">
+<b>👆 KLIK DI SINI UNTUK PILIH FOTO</b><br>
+<span class="small">JPG, PNG - dari galeri / kamera</span><br>
+<span class="small" id="statusPilih" style="color:blue;font-weight:bold"></span>
+</label>
 <input type="file" id="file" accept="image/*">
-</div>
+
 <div class="box" id="hasil">
 <div id="statusBox"></div>
 <img id="preview">
@@ -42,21 +44,63 @@ footer{margin-top:30px;font-size:12px;color:#666;border-top:1px solid #ccc;paddi
 <p class="small" id="rPenjelasan"></p>
 <button onclick="bersihkan()">Hapus Lokasi & Metadata → Download Foto Bersih</button>
 </div>
-<div style="background:#ffffcc;border:1px solid #999;padding:10px;margin-top:16px;font-size:13px">
-<b>Kenapa ini bahaya?</b><br>
-1. Kamu foto barang jualan di rumah, upload ke marketplace. Orang bisa lacak lokasi rumahmu dari foto itu.<br>
-2. Kamu foto anak di sekolah, upload ke IG. Lokasi sekolahnya kebaca.<br>
-3. Cara aman: selalu bersihkan foto sebelum upload, atau matikan "Lokasi" di setting Kamera HP.
-</div>
-<footer><a href="/">Boombastis</a> - Free online tools that stay private.</footer>
+
 <script>
-let fileAsli=null; let imgObj=null;
-document.getElementById('file').addEventListener('change', function(e){
-  let f=e.target.files[0]; if(!f) return; fileAsli=f;
-  let url=URL.createObjectURL(f); let img=new Image();
+let imgObj=null;
+let input=document.getElementById('file');
+input.addEventListener('change', function(){
+  let f=input.files[0];
+  if(!f){ alert("Foto belum kepilih, coba lagi beb"); return; }
+  document.getElementById('statusPilih').textContent="File dipilih: "+f.name+" - lagi dicek...";
+  let url=URL.createObjectURL(f);
+  let img=new Image();
   img.onload=function(){
-    imgObj=img; document.getElementById('hasil').style.display='block';
+    imgObj=img;
+    document.getElementById('hasil').style.display='block';
     document.getElementById('preview').src=url;
     document.getElementById('rNama').textContent=f.name;
     document.getElementById('rUkuran').textContent=(f.size/1024).toFixed(1)+" KB";
-    document.getElementById('rDimensi').textContent=img.naturalWidth+" x
+    document.getElementById('rDimensi').textContent=img.naturalWidth+" x "+img.naturalHeight+" px";
+    document.getElementById('rTanggal').textContent=new Date(f.lastModified).toLocaleString('id-ID');
+    let reader=new FileReader();
+    reader.onload=function(){
+      let txt=""; try{ txt=new TextDecoder().decode(reader.result); }catch(e){}
+      let ada=txt.includes("Exif")||txt.includes("GPS")||txt.includes("Canon")||txt.includes("NIKON")||txt.includes("Xiaomi")||txt.includes("iPhone")||txt.includes("Samsung");
+      let st=document.getElementById('statusBox');
+      if(ada){
+        st.className='bahaya';
+        st.innerHTML="<b>⚠️ BAHAYA: Kemungkinan ada data tersembunyi!</b><br>Jangan langsung upload foto ini.";
+        document.getElementById('rGps').textContent="KEMUNGKINAN ADA";
+        document.getElementById('rGps').style.color="red";
+        document.getElementById('rPenjelasan').textContent="Foto ini masih bawa info lokasi / HP kamu.";
+      } else {
+        st.className='aman';
+        st.innerHTML="<b>✅ AMAN: Tidak terdeteksi metadata berbahaya.</b>";
+        document.getElementById('rGps').textContent="TIDAK TERDETEKSI";
+        document.getElementById('rGps').style.color="green";
+        document.getElementById('rPenjelasan').textContent="Foto ini kemungkinan sudah pernah di-screenshot / dari WA, jadi metadata-nya hilang.";
+      }
+      document.getElementById('statusPilih').textContent="Selesai dicek: "+f.name;
+      document.getElementById('hasil').scrollIntoView({behavior:"smooth"});
+    };
+    reader.readAsArrayBuffer(f.slice(0,200000));
+  };
+  img.onerror=function(){ alert("File ini bukan foto / rusak, coba foto lain ya beb"); };
+  img.src=url;
+});
+function bersihkan(){
+  if(!imgObj){ alert("Pilih foto dulu beb"); return; }
+  let canvas=document.createElement('canvas');
+  canvas.width=imgObj.naturalWidth; canvas.height=imgObj.naturalHeight;
+  let ctx=canvas.getContext('2d'); ctx.drawImage(imgObj,0,0);
+  canvas.toBlob(function(blob){
+    let a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download="foto-bersih-boombastis.jpg";
+    document.body.appendChild(a); a.click(); a.remove();
+    alert("Berhasil! Foto bersih sudah ter-download.");
+  },'image/jpeg',0.92);
+}
+</script>
+</body>
+</html>
