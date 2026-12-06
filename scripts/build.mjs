@@ -128,6 +128,7 @@ ${p.ld.map((j) => `<script type="application/ld+json">${j}</script>`).join("\n")
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4061736664415123" crossorigin="anonymous"></script>
 <script src="${asset("assets/theme-init.js")}"></script>
 <link rel="stylesheet" href="${asset("assets/site.css")}">
+<link rel="stylesheet" href="${asset("assets/redesign.css")}">
 </head>`;
 }
 

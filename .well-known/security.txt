@@ -1,4 +1,4 @@
 Contact: mailto:calvfinka@yahoo.com
-Expires: 2027-11-30T18:27:43Z
+Expires: 2027-12-01T15:01:28Z
 Preferred-Languages: id, en
 Canonical: https://boombastis.gowithdme.com/.well-known/security.txt
