@@ -8,6 +8,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}}
 function paint(c){var on=favs.indexOf(c.dataset.slug)>-1,b=c.querySelector(".fav");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?b.dataset.rem:b.dataset.add)}
 function render(){var n=0,t=S.q.trim().toLowerCase();
 cards.forEach(function(c){var ok=(S.cat==="all"||c.dataset.cats.split(" ").indexOf(S.cat)>-1)&&(!t||c.dataset.text.indexOf(t)>-1)&&(!S.fav||favs.indexOf(c.dataset.slug)>-1);c.hidden=!ok;if(ok)n++});
+[].slice.call(document.querySelectorAll(".sm-grp")).forEach(function(g){g.hidden=!g.querySelector(".tcard:not([hidden])")});
 cnt.textContent=n+" "+(n===1?F.dataset.lblOne:F.dataset.lblMany);
 emp.hidden=n>0;emsg.textContent=S.fav&&!favs.length?F.dataset.nofav:d0}
 cards.forEach(paint);
@@ -68,13 +69,4 @@ also.innerHTML="";if(rel.length){also.append((id?"Cocok juga untuk ini: ":"Also 
 feat.classList.remove("swap");void feat.offsetWidth;feat.classList.add("swap")}
 var tw=document.getElementById("twWord"),tx=tw&&tw.querySelector(".tw-txt"),last="";
 if(tw&&tx&&!reduce){try{var items=JSON.parse(tw.dataset.items||"[]");new MutationObserver(function(){var m=items.filter(function(i){return i[0]===tx.textContent})[0];if(m&&m[1]!==last){last=m[1];setFeat(m[1])}}).observe(tx,{childList:true,characterData:true,subtree:true})}catch(e){}}
-var dlg=document.getElementById("dlg");if(!dlg||!dlg.showModal)return;
-document.querySelector(".grid").addEventListener("click",function(e){var a=e.target.closest(".tc-link");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();var c=a.closest(".tcard");
-dlg.style.setProperty("--g1",c.style.getPropertyValue("--g1"));dlg.style.setProperty("--g2",c.style.getPropertyValue("--g2"));
-document.getElementById("dlgIc").innerHTML=c.querySelector(".tc-ic").innerHTML;document.getElementById("dlgName").textContent=c.querySelector(".tc-name").textContent;
-document.getElementById("dlgSum").textContent=c.querySelector(".tc-sub").textContent;document.getElementById("dlgCode").textContent=c.querySelector(".tc-meta").textContent;
-document.getElementById("dlgOpen").href=c.dataset.slug;dlg.dataset.slug=c.dataset.slug;dlg.showModal()});
-document.getElementById("dlgX").addEventListener("click",function(){dlg.close()});
-dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
-var cp=document.getElementById("dlgCopy"),t0=cp.textContent;cp.addEventListener("click",function(){var u=location.origin+dlg.dataset.slug;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){}).then(function(){cp.textContent=cp.dataset.ok;setTimeout(function(){cp.textContent=t0},1500)})});
 })();

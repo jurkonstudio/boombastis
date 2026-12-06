@@ -61,7 +61,7 @@ const T = {
   en: {
     skip: "Skip to content", tools: "All tools", about: "About", switchTo: "Bahasa Indonesia", switchShort: "ID",
     theme: "Theme", menu: "Menu", home: "Home", crumbs: "Breadcrumb", main: "Main navigation",
-    badge: "Browser-only tools · your files never leave", h1: "Free online tools that stay <span>private.</span>", twPre: "I need help with", tw: [["merge PDF files", "pdf merge"], ["compress a PDF", "pdf compress"], ["convert JPG to PDF", "jpg to pdf"], ["sign a PDF", "pdf sign"], ["compress an image", "image compressor"], ["count words", "word counter"], ["make a password", "password"], ["make a QR code", "qr"], ["format JSON", "json formatter"], ["check my IP and DNS", "ip & dns"], ["test my typing speed", "typing"], ["test my click speed", "cps"], ["test my reaction time", "reaction"], ["see who doesn't follow me back", "non-followers"], ["hash a file", "hash"], ["decode Base64", "base64"]], go: "Find tool", featLbl: "FEATURED", open: "Open", ready: "Ready to use", meet: "Meet the tools", sub: "Fast tools that run in your browser. Your files and passwords are never uploaded.",
+    badge: "Browser-only tools · your files never leave", h1: "Free online tools that stay <span>private.</span>", twPre: "I need help with", tw: [["merge PDF files", "pdf merge"], ["compress a PDF", "pdf compress"], ["convert JPG to PDF", "jpg to pdf"], ["sign a PDF", "pdf sign"], ["compress an image", "image compressor"], ["count words", "word counter"], ["make a password", "password"], ["make a QR code", "qr"], ["format JSON", "json formatter"], ["check my IP and DNS", "ip & dns"], ["test my typing speed", "typing"], ["test my click speed", "cps"], ["test my reaction time", "reaction"], ["see who doesn't follow me back", "non-followers"], ["hash a file", "hash"], ["decode Base64", "base64"]], seeAll: "See all ›", go: "Find tool", featLbl: "FEATURED", open: "Open", ready: "Ready to use", meet: "Meet the tools", sub: "Fast tools that run in your browser. Your files and passwords are never uploaded.",
     search: "Search tools", ph: "Search tools, e.g. hash", all: "All", fav: "Favorites",
     one: "tool", many: "tools", none: "No tools found", noneSub: "Try another word or pick a different category.", clear: "Clear filters",
     noFav: "You have no favorites yet. Tap the heart on a tool to save it here.",
@@ -74,7 +74,7 @@ const T = {
   id: {
     skip: "Langsung ke konten", tools: "Semua alat", about: "Tentang", switchTo: "English", switchShort: "EN",
     theme: "Tema", menu: "Menu", home: "Beranda", crumbs: "Jejak halaman", main: "Navigasi utama",
-    badge: "Alat berbasis browser · file tidak diunggah", h1: "Alat online gratis yang tetap <span>privat.</span>", twPre: "Saya butuh bantuan untuk", tw: [["menghitung gaji bersih", "gaji"], ["menghitung weton", "weton"], ["membuat kwitansi", "kwitansi"], ["mengompres foto", "kompres foto"], ["menghitung THR", "thr"], ["menghitung pace lari", "pace"], ["menghitung umur", "umur"], ["mengubah angka jadi huruf", "terbilang"], ["mengubah JSON ke CSV", "json"], ["menguji kecepatan mengetik", "mengetik"]], go: "Cari alat", featLbl: "UNGGULAN", open: "Buka", ready: "Siap dipakai", meet: "Kenali alatnya", sub: "Gaji bersih, weton, kwitansi, THR, terbilang, kompres foto, dan lainnya. Berjalan di browser, data Anda tidak diunggah.",
+    badge: "Alat berbasis browser · file tidak diunggah", h1: "Alat online gratis yang tetap <span>privat.</span>", twPre: "Saya butuh bantuan untuk", tw: [["menghitung gaji bersih", "gaji"], ["menghitung weton", "weton"], ["membuat kwitansi", "kwitansi"], ["mengompres foto", "kompres foto"], ["menghitung THR", "thr"], ["menghitung pace lari", "pace"], ["menghitung umur", "umur"], ["mengubah angka jadi huruf", "terbilang"], ["mengubah JSON ke CSV", "json"], ["menguji kecepatan mengetik", "mengetik"]], seeAll: "Lihat semua ›", go: "Cari alat", featLbl: "UNGGULAN", open: "Buka", ready: "Siap dipakai", meet: "Kenali alatnya", sub: "Gaji bersih, weton, kwitansi, THR, terbilang, kompres foto, dan lainnya. Berjalan di browser, data Anda tidak diunggah.",
     search: "Cari alat", ph: "Cari alat, misalnya THR", all: "Semua", fav: "Favorit",
     one: "alat", many: "alat", none: "Alat tidak ditemukan", noneSub: "Coba kata lain atau pilih kategori yang berbeda.", clear: "Hapus filter",
     noFav: "Belum ada favorit. Ketuk ikon hati pada alat untuk menyimpannya di sini.",
@@ -193,7 +193,7 @@ function card(x, t, i) {
   const c = x.cats[0];
   const [g1, g2] = grad(c);
   const code = `${t.cats[c] || (x.lang === "id" ? t.cats.id : "") || ""} · BB-${String(i + 1).padStart(3, "0")}`;
-  return `<div class="tcard" data-slug="${x.slug}" data-cats="${catsOf(x, t).join(" ")}" data-text="${esc(text)}" style="--g1:${g1};--g2:${g2}"><a class="tc-link" href="${x.slug}"><span class="tc-head" aria-hidden="true"></span><span class="tc-ic">${icon(x)}</span><span class="tc-body"><span class="tc-meta">${esc(code)}</span><h3 class="tc-name">${esc(x.name)}</h3><p class="tc-sub">${esc(x.desc)}</p></span><span class="tc-foot"><span class="tc-ready"><i aria-hidden="true"></i>${t.ready}</span><span class="tc-btn">${t.open}</span></span></a><button class="fav" type="button" aria-pressed="false" aria-label="${t.add}: ${esc(x.name)}" data-add="${t.add}: ${esc(x.name)}" data-rem="${t.rem}: ${esc(x.name)}">${FAV_ICON}</button></div>`;
+  return `<li class="tcard" data-slug="${x.slug}" data-cats="${catsOf(x, t).join(" ")}" data-text="${esc(text)}" style="--g1:${g1};--g2:${g2}"><a class="tc-link" href="${x.slug}"><span class="tc-head" aria-hidden="true"></span><span class="tc-ic">${icon(x)}</span><span class="tc-body"><span class="tc-meta">${esc(code)}</span><h3 class="tc-name">${esc(x.name)}</h3><p class="tc-sub">${esc(x.desc)}</p></span><span class="tc-foot"><span class="tc-ready"><i aria-hidden="true"></i>${t.ready}</span><span class="tc-btn">${t.open}</span></span></a><button class="fav" type="button" aria-pressed="false" aria-label="${t.add}: ${esc(x.name)}" data-add="${t.add}: ${esc(x.name)}" data-rem="${t.rem}: ${esc(x.name)}">${FAV_ICON}</button></li>`;
 }
 
 function feat(x, t) {
@@ -230,6 +230,7 @@ const HOME_SEO = {
     ],
   },
 };
+const HUBS = { en: { pdf: "/pdf-tools/", image: "/image-tools/", text: "/text-tools/", security: "/security-tools/" }, id: {} };
 const HOME_RANK = { pdf: 0, image: 1, security: 2, text: 3, network: 4, utility: 5 };
 
 function homeBody(lang) {
@@ -243,6 +244,10 @@ function homeBody(lang) {
   const star = lang === "en" ? bySlug.get("/pdf-merge/") || list[0] : list[0];
   const keys = Object.keys(t.cats);
   const used = keys.filter((k) => list.some((x) => catsOf(x, t).includes(k)));
+  // Site-map style: one block per category (primary category; Indonesian tools on the English home go to the "id" block).
+  const grpKey = (x) => (lang === "en" && x.lang === "id" ? "id" : x.cats[0]);
+  const order = lang === "en" ? ["pdf", "image", "text", "security", "network", "utility", "id"] : Object.keys(t.cats);
+  const groups = order.map((k) => ({ k, items: list.filter((x) => grpKey(x) === k) })).filter((g) => g.items.length);
   const chips = `<button class="chip" type="button" data-cat="all" aria-pressed="true">${t.all}</button>` + used.map((k) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="false">${t.cats[k]}</button>`).join("");
   return `<section class="hero"><div class="pals" aria-hidden="true"><span class="pal p1"><i></i><i></i></span><span class="pal p2"><i></i><i></i></span><span class="pal p3"><i></i><i></i></span><span class="pal p4"><i></i><i></i></span></div><span class="hb-badge">${t.badge}</span><h1>${t.h1}</h1><p>${t.sub}</p>
 <p class="tw-line"><span class="tw-pre">${t.twPre}</span> <button class="tw-word" id="twWord" type="button" data-items="${esc(JSON.stringify(t.tw))}"><span class="tw-txt">${esc(t.tw[0][0])}</span><span class="tw-cur" aria-hidden="true"></span></button></p>
@@ -254,13 +259,13 @@ ${feat(star, t)}<nav class="pop" aria-label="${S.pop}"><span>${S.pop}</span>${po
 <h2 class="sec-h">${t.meet}</h2>
 <div class="chips" role="group" aria-label="${t.tools}">${chips}</div>
 <div class="bar"><span id="count" role="status" aria-live="polite">${list.length} ${t.many}</span><button class="favonly" id="favOnly" type="button" aria-pressed="false">${t.fav}</button></div>
-<div class="grid">${list.map((x) => card(x, t, num.get(x.slug))).join("")}</div>
+<div class="grid sitemap">${groups.map((g) => `<section class="sm-grp" data-grp="${g.k}" aria-labelledby="g-${g.k}"><h3 id="g-${g.k}" class="sm-h">${esc(t.cats[g.k] || g.k)}${HUBS[lang]?.[g.k] ? ` <a class="sm-all" href="${HUBS[lang][g.k]}">${t.seeAll}</a>` : ""}</h3><ul class="sm-list">${g.items.map((x) => card(x, t, num.get(x.slug))).join("")}</ul></section>`).join("")}</div>
 <div class="empty" id="empty" hidden><h2>${t.none}</h2><p id="emptyMsg">${t.noneSub}</p><button class="btn alt" id="reset" type="button">${t.clear}</button></div>
 </section>
 <section class="seo-copy about on" aria-labelledby="whyH"><h2 id="whyH">${S.h}</h2><p>${esc(S.intro)}</p>
 <h2>${S.howH}</h2><ol class="how">${S.how.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
 <h2>${S.faqH}</h2>${S.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
-<dialog class="dlg" id="dlg" aria-labelledby="dlgName"><div class="dlg-side"><span class="dlg-ic" id="dlgIc"></span><h2 id="dlgName"></h2><a class="tc-btn dlg-open" id="dlgOpen" href="#">${t.open}</a><button class="dlg-copy" id="dlgCopy" type="button" data-ok="${lang === "id" ? "Tautan disalin" : "Link copied"}">${lang === "id" ? "Salin tautan" : "Copy link"}</button></div><div class="dlg-main"><button class="dlg-x" id="dlgX" type="button" aria-label="${lang === "id" ? "Tutup" : "Close"}">×</button><p class="dlg-k">${lang === "id" ? "Ringkasan" : "Summary"}</p><p class="dlg-sum" id="dlgSum"></p><p class="dlg-k">${lang === "id" ? "Cara kerja" : "How it works"}</p><ul class="dlg-ul"><li>${lang === "id" ? "Berjalan di browser kamu" : "Runs in your browser"}</li><li>${lang === "id" ? "File tidak pernah diunggah" : "Files are never uploaded"}</li><li>${lang === "id" ? "Gratis, tanpa akun" : "Free, no account"}</li></ul><p class="dlg-k" id="dlgCode"></p></div></dialog>`;
+`;
 }
 
 function homeMeta(lang) {
