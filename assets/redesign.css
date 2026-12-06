@@ -152,3 +152,12 @@ main,main.wide,main.home,.tool-layout{max-width:760px;width:100%;margin-left:aut
 .finder{margin:0;max-width:none}
 .finder input{flex:1}
 .pop a{border:0;border-radius:0;padding:0;background:none}
+
+/* ===== Footer rapi di HP + logo GoWithDME jadi teks biasa ===== */
+.foot-in,.foot-col,.copy{max-width:100%;box-sizing:border-box}
+.foot-col a{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.copy{padding:0 12px}
+.copy-note{max-width:100%;overflow-wrap:anywhere}
+.studio-logo{display:none}
+.copy-by::after{content:"GoWithDME";font-weight:700;color:var(--sub);margin-left:4px}
+html,body{overflow-x:hidden}
