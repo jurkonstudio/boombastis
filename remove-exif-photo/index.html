@@ -4,11 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cek Lokasi Tersembunyi di Foto & Hapus EXIF | Boombastis</title>
+<meta name="description" content="Cek apakah foto kamu menyimpan lokasi GPS, jam, dan tipe HP. Hapus EXIF dan metadata foto 100% di browser, tanpa upload. Aman sebelum upload ke Instagram, WA, dan marketplace.">
+<link rel="canonical" href="https://boombastis.gowithdme.com/remove-exif-photo/">
 <style>
 body{font-family:Arial,Helvetica,sans-serif;max-width:720px;margin:20px auto;padding:0 14px;line-height:1.5}
 a{color:#0000EE}
 h1{font-size:24px}
 .small{color:#555;font-size:13px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{position:static;background:#ffffcc;padding:8px}
 .drop{display:block;border:2px dashed #000;padding:22px;text-align:center;margin-top:16px;cursor:pointer;background:#f9f9f9}
 input[type=file]{display:none}
 button{width:100%;padding:12px;background:#0000EE;color:#fff;border:none;font-size:16px;cursor:pointer;margin-top:12px}
@@ -20,20 +24,20 @@ img{max-width:100%;margin-top:10px;border:1px solid #ccc}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <a href="/">← Boombastis</a>
+<main id="main">
 <h1>Cek Lokasi Tersembunyi di Foto Kamu</h1>
 <p class="small">Pilih foto dari galeri. File tidak di-upload, semua diproses di HP kamu.</p>
-
 <label class="drop" for="file">
 <b>👆 KLIK DI SINI UNTUK PILIH FOTO</b><br>
 <span class="small">JPG, PNG - dari galeri / kamera</span><br>
 <span class="small" id="statusPilih" style="color:blue;font-weight:bold"></span>
 </label>
 <input type="file" id="file" accept="image/*">
-
 <div class="box" id="hasil">
 <div id="statusBox"></div>
-<img id="preview">
+<img id="preview" alt="Preview foto yang dipilih">
 <div style="margin-top:12px">
 <div class="row"><span>Nama File</span><b id="rNama"></b></div>
 <div class="row"><span>Ukuran File</span><b id="rUkuran"></b></div>
@@ -44,7 +48,7 @@ img{max-width:100%;margin-top:10px;border:1px solid #ccc}
 <p class="small" id="rPenjelasan"></p>
 <button onclick="bersihkan()">Hapus Lokasi & Metadata → Download Foto Bersih</button>
 </div>
-
+</main>
 <script>
 let imgObj=null;
 let input=document.getElementById('file');
