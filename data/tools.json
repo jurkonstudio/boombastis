@@ -440,6 +440,16 @@
    "name": "Pembuat Kwitansi Online",
    "desc": "Buat kwitansi dengan terbilang, cetak atau simpan PDF.",
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"pembuat-kwitansi\"><path d=\"M6.500 3.500h11v17l-2-1.500-1.800 1.500-1.700-1.500-1.700 1.500L8.500 19l-2 1.500z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M9.500 8.500h5M9.500 12h5M9.500 15.500h2.500\"/></svg>"
+  },
+  {
+   "slug": "/id/tanda-tangan-transparan/",
+   "lang": "id",
+   "cats": [
+    "image"
+   ],
+   "name": "Tanda Tangan Transparan",
+   "desc": "Foto tanda tangan jadi PNG transparan.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"tanda-tangan-transparan\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M7 15c1.500-4 2.500-6 3.500-6s-.5 5 .5 5 1.500-3 2.500-3 .5 2 2 2\"/><path d=\"M7 17.500h10\"/></svg>"
   }
  ],
  "site": {

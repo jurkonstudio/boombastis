@@ -31,7 +31,7 @@ with sync_playwright() as p:
     pg.fill("#q", "xyzzy")
     if not pg.locator("#empty").is_visible(): bad("empty state not shown")
     pg.click("#reset"); pg.click('.chip[data-cat="image"]')
-    if vis() != 3: bad(f"Images chip shows {vis()}, expected 3")
+    if vis() != 4: bad(f"Images chip shows {vis()}, expected 4")
     pg.click('.chip[data-cat="all"]'); pg.locator(".fav").first.click()
     if not json.loads(pg.evaluate("localStorage.getItem('bb-fav')")): bad("favorite not saved")
     pg.click("#favOnly")
