@@ -79,10 +79,76 @@ main.home{max-width:1000px}
 @media(min-width:860px){.sm-list{columns:3}}
 .sm-grp[hidden]{display:none!important}
 .tcard[hidden]{display:none!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--card:#1c1c1e;--text:#f2f2f2;--sub:#a0a0a5;--line:#3a3a3c;--lnk:#6aa9ff}}
+
 .sm-list .tcard{border:0;border-radius:0;background:none;overflow:visible;box-shadow:none}
 .sm-list .tc-body{padding:0;margin:0}
 .sm-list .tc-name{margin:0;letter-spacing:0}
 .sm-list .tc-link{flex:none}
 .chip+.chip::before{display:none}
 .chips{gap:0 18px}.chip{margin-right:0}
+/* Hanya tema terang. */
+:root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#fff;--card:#f5f5f5;--text:#111;--sub:#555;--line:#ccc;--lnk:#0645ad;color-scheme:light only}
+#themeBtn{display:none!important}
+/* Menu HP: header jadi acuan posisi supaya menu muncul tepat di bawah header. */
+.top{position:relative;z-index:50}
+@media(max-width:719px){.main-nav{box-shadow:0 6px 12px rgba(0,0,0,.08)}.main-nav a{display:block}}
+@media(max-width:719px){.main-nav a.lang{text-align:left;margin:0}}
+
+/* ===== Gaya polos ala onlineconverter.com: putih, satu kolom, tanpa gradien/bulat/bayangan. Mudah menyatu dengan iklan. ===== */
+:root{--a:#0645ad;--b:#0645ad;--r:3px;--shadow:none}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+main.home{max-width:760px}
+h1,h2,h3{letter-spacing:0}
+.tool-layout h1,main section>h1{font-size:1.6rem;line-height:1.25;margin:14px 0 6px}
+.sub{color:var(--text);margin:0 0 14px}
+.crumbs{font-size:.9rem;margin:10px 0 0;color:var(--sub)}
+.crumbs a{color:var(--lnk);text-decoration:underline}
+/* langkah 1-2-3 jadi teks biasa */
+.stp{display:block;margin:0 0 12px;padding:0;list-style:none;font-size:.95rem;color:var(--sub)}
+.stp>*{display:inline;background:none;border:0;border-radius:0;padding:0;margin:0 12px 0 0;font-weight:400;font-size:inherit;color:inherit}
+.stp>*>:first-child{display:inline-block;min-width:0;width:auto;height:auto;border-radius:0;background:none;color:inherit;font-weight:700;margin-right:3px}
+.stp>*>:first-child::after{content:"."}
+/* kotak, input, tombol */
+.card,.item,.stats div,.out,.ua,.about details,.tool{background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:none}
+.drop{background:var(--card);border:1px dashed #999;border-radius:3px;padding:22px 12px}
+.drop:hover{border-color:var(--lnk);background:var(--card)}
+select,input[type=text],input[type=password],input[type=number],textarea,.in{border:1px solid #767676;border-radius:2px;background:#fff;color:var(--text)}
+.btn,.btn.alt,button.btn,a.btn{background:#f0f0f0;color:#111;border:1px solid #767676;border-radius:3px;font-weight:400;box-shadow:none;min-height:40px}
+.btn:hover,.btn.alt:hover{background:#e4e4e4;filter:none;transform:none}
+.btn:disabled{opacity:.5}
+.meter,.meter div{border-radius:2px}
+.cp{border-radius:2px;background:#f0f0f0;border:1px solid #767676;color:#111}
+/* About / How to use / FAQ seperti blok teks biasa */
+.tool-layout>.about,.about{background:none;border:0;border-radius:0;padding:0;margin:22px 0 0}
+.about h2{font-size:1.2rem;margin:22px 0 6px}
+.about details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}
+.about summary{font-weight:700}
+/* Related tools: daftar tautan + satu baris deskripsi */
+.related{margin:26px 0 0}.related h2{font-size:1.2rem;margin:0 0 6px}
+.related>div{display:block}
+.related a{display:block;background:none;border:0;border-radius:0;padding:6px 0;text-decoration:none}
+.related a b{display:inline;color:var(--lnk);text-decoration:underline;font-weight:400}
+.related a span{display:block;color:var(--text);font-size:.95rem}
+.related a:hover{border:0;background:none}
+/* Footer & logo GoWithDME: kecil, abu-abu, tanpa warna */
+.studio-logo{filter:grayscale(1) contrast(.9);opacity:.75;height:14px}
+.foot{background:none}
+.foot-col a{color:var(--lnk)}
+.copy,.copy-by{color:var(--sub)}
+@media(min-width:720px){.tool-layout{display:block}}
+/* perbaikan: langkah & teks About */
+.stp li{display:inline;background:none;border:0;border-radius:0;padding:0;margin:0 14px 0 0;font-size:.95rem;font-weight:400;color:var(--sub)}
+.stp li:before{display:inline;width:auto;height:auto;border-radius:0;background:none;color:var(--text);font-size:inherit;font-weight:700;content:counter(s) ". "}
+.about,.tool-layout>.about{color:var(--text);font-size:1rem}
+.about h2{font-size:1.2rem}
+main,main.wide,main.home,.tool-layout{max-width:760px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.top-in{max-width:760px;margin:0 auto}
+.lang,.main-nav a.lang{color:var(--lnk)}
+/* Hero beranda: polos & rata kiri */
+.hero,.hero>*{text-align:left}
+.hero{margin:18px 0 0;padding:0}
+.hero h1,.hero h1 span{font-size:1.6rem;line-height:1.3;color:var(--text);-webkit-text-fill-color:currentColor;background:none;margin:0 0 6px;max-width:none}
+.hero>p{font-size:1rem;margin:0 0 12px;max-width:none}
+.finder{margin:0;max-width:none}
+.finder input{flex:1}
+.pop a{border:0;border-radius:0;padding:0;background:none}

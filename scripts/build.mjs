@@ -143,7 +143,7 @@ function header(p) {
 <a class="brand" href="${home}"><img src="/brand/logo-mark.svg" alt="" width="32" height="32"><span>Boom<b>bastis</b></span></a>
 <nav class="main-nav" id="mainNav" aria-label="${t.main}"><a href="${home}#tools">${t.tools}</a><a href="${LEGAL[p.lang][0]}">${t.about}</a><a href="${other}" hreflang="${p.lang === "id" ? "en" : "id"}" lang="${p.lang === "id" ? "en" : "id"}" class="lang">${t.switchTo}</a></nav>
 <div class="top-act">
-<button class="icon-btn" id="themeBtn" type="button" aria-label="${t.theme}" title="${t.theme}" data-names="${esc(t.themeNames.join("|"))}" data-label="${t.theme}">${auto}${sun}${moon}</button>
+
 <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="${t.menu}" aria-expanded="false" aria-controls="mainNav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></div></header>`;
 }
