@@ -11,6 +11,36 @@
    "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"image-compressor\"><rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"m4 17 5-4.5 3.5 3L16 12l4 4.5\"/></svg>"
   },
   {
+   "slug": "/instagram-downloader/",
+   "lang": "en",
+   "cats": [
+    "download"
+   ],
+   "name": "Instagram Downloader",
+   "desc": "Save public Instagram reels, videos and photos from a link.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"instagram-downloader\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\" fill=\"currentColor\" fill-opacity=\".16\"/><circle cx=\"12\" cy=\"12\" r=\"3.8\"/><circle cx=\"17\" cy=\"7\" r=\".9\" fill=\"currentColor\"/></svg>"
+  },
+  {
+   "slug": "/twitter-downloader/",
+   "lang": "en",
+   "cats": [
+    "download"
+   ],
+   "name": "Twitter (X) Video Downloader",
+   "desc": "Save videos, GIFs and photos from a public X (Twitter) post.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"twitter-downloader\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"m7 7 10 10M17 7 7 17\"/></svg>"
+  },
+  {
+   "slug": "/youtube-downloader/",
+   "lang": "en",
+   "cats": [
+    "download"
+   ],
+   "name": "YouTube Downloader",
+   "desc": "Save public YouTube videos and Shorts as MP4 or MP3.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"youtube-downloader\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"4\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"m10.2 9.4 4.6 2.6-4.6 2.6z\" fill=\"currentColor\"/></svg>"
+  },
+  {
    "slug": "/word-counter/",
    "lang": "en",
    "cats": [

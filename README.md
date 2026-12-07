@@ -36,6 +36,7 @@ Live site: https://boombastis.gowithdme.com (static HTML, hosted on GitHub Pages
 | Add Page Numbers to PDF | `/pdf-page-numbers/` | Browser only |
 | Watermark PDF | `/pdf-watermark/` | Browser only |
 | Sign PDF | `/pdf-sign/` | Browser only |
+| Instagram / Twitter (X) / YouTube Downloader | `/instagram-downloader/`, `/twitter-downloader/`, `/youtube-downloader/` | Needs the Supabase Edge Function `downloader` (see below) |
 | URL Encoder / Decoder, UUID Generator, Unix Timestamp, Color Converter, Text Diff, Regex Tester, Lorem Ipsum, Unit Converter | `/url-encoder/`, `/uuid-generator/`, `/timestamp-converter/`, `/color-converter/`, `/diff-checker/`, `/regex-tester/`, `/lorem-ipsum-generator/`, `/unit-converter/` | Browser only |
 
 ## Project structure (v2.0)
@@ -240,3 +241,28 @@ With `analytics` empty, no tracker is added to any page. `/admin/` is `noindex`,
 
 Catatan: mematikan "Allow new users to sign up" berlaku untuk seluruh proyek. Jangan lakukan di proyek yang juga dipakai situs lain yang butuh pendaftaran pengguna.
 Skor leaderboard dan data pengunjung lama ada di proyek lama dan tidak ikut pindah; proyek baru mulai kosong.
+
+## Downloaders (Instagram, X/Twitter, YouTube)
+
+Three pages (`/instagram-downloader/`, `/twitter-downloader/`, `/youtube-downloader/`) share `assets/downloader.js` and one Supabase Edge Function,
+`supabase/functions/downloader/` (`core.ts` = logic, `index.ts` = HTTP). It is deployed with `verify_jwt = false`, because the site calls it with the publishable key.
+
+- `POST /functions/v1/downloader` `{url, platform}` returns the title, thumbnail and download buttons.
+- `GET /functions/v1/downloader?dl=<token>` is a download proxy: it only serves media URLs the function issued itself (HMAC-signed, 15 minutes) from allowlisted hosts (twimg, cdninstagram, fbcdn, ytimg, your cobalt host). It is not an open proxy.
+- Abuse control: 15 lookups per 10 minutes per visitor and 600 overall, stored in `public.bb_dl_log` (`supabase/downloader.sql`; no URL, no raw IP; purged after 30 days).
+
+How each platform is resolved:
+
+| Platform | Source | Needs setup |
+| --- | --- | --- |
+| X / Twitter | public `api.fxtwitter.com` | No |
+| Instagram | a cobalt API if `COBALT_API_URL` is set, otherwise the public embed page (best effort; Instagram often blocks datacenter IPs) | Recommended |
+| YouTube | a cobalt API (title from YouTube oEmbed) | **Yes**. Without `COBALT_API_URL` the page shows "not switched on" |
+
+To switch on YouTube (and make Instagram reliable), host a [cobalt](https://github.com/imputnet/cobalt) API instance (or use one you are allowed to use), then in Supabase: Edge Functions, Secrets, add
+`COBALT_API_URL` (for example `https://cobalt.example.com/`) and, if the instance needs it, `COBALT_API_KEY`. No redeploy is needed. Optional secrets: `SITE_ORIGIN`, `DL_SIGN_KEY`.
+
+Deploy again after changing the function: `supabase functions deploy downloader --no-verify-jwt`.
+Test the logic without Deno: `node --experimental-strip-types tests/downloader-core.mjs`.
+
+Legal note: downloading other people's videos can break the platform's terms and copyright law. The pages tell visitors to save only content they own or have permission to use.

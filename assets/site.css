@@ -385,3 +385,24 @@ mark.rx{background:rgba(255,159,10,.45);color:inherit;border-radius:3px;padding:
  @page{margin:14mm}
 }
 #kwuntuk{min-height:72px}
+
+/* Media downloaders (Instagram, X/Twitter, YouTube) */
+.dl-form{display:grid;gap:10px}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap}
+.dl-row input{flex:1 1 220px;min-width:0;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.dl-row input:focus{outline:2px solid var(--a);outline-offset:1px}
+.dl-row .btn{flex:0 0 auto}
+.dl-form .acts{justify-content:space-between}
+.dl-badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:0 0 10px}
+.dl-badge i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dl-res{display:grid;gap:14px}
+.dl-meta{display:flex;gap:12px;align-items:center}
+.dl-meta img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--bg);flex:0 0 auto}
+.dl-meta b{display:block;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dl-meta span{display:block;color:var(--sub);font-size:.86rem;margin-top:2px}
+.dl-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.dl-item{display:flex;flex-direction:column;gap:1px;align-items:center;padding:10px 14px}
+.dl-item small{font-weight:500;opacity:.85;font-size:.74rem;letter-spacing:.06em}
+.dl-item.dl-audio,.dl-item.dl-image{background:var(--text);color:var(--bg)}
+.dl-note{font-size:.84rem;color:var(--sub);margin:0}
+@media(max-width:520px){.dl-row .btn{flex:1 1 100%}.dl-meta img{width:72px;height:72px}}

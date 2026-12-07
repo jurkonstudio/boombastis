@@ -68,7 +68,7 @@ const T = {
     add: "Add to favorites", rem: "Remove from favorites", footTools: "Tools", footId: "Bahasa Indonesia", footCo: "Site",
     legal: ["About", "Privacy", "Contact"], copy: '<span class="copy-by">© 2026 ' + STUDIO_LOGO + '</span><span class="copy-note">Your files and passwords never leave your browser.</span>',
     themeNames: ["System", "Light", "Dark"],
-    cats: { pdf: "PDF Tools", image: "Images", text: "Text & Developer", security: "Security & Privacy", network: "Network & Browser", utility: "Utilities", id: "Bahasa Indonesia" },
+    cats: { pdf: "PDF Tools", image: "Images", download: "Downloaders", text: "Text & Developer", security: "Security & Privacy", network: "Network & Browser", utility: "Utilities", id: "Bahasa Indonesia" },
     title: "Free Online Tools: PDF, Image, Text & Developer | Boombastis",
   },
   id: {
@@ -104,7 +104,7 @@ function head(p) {
   const ADS_CONNECT = "https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google";
   const ADS_FRAME = "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.adtrafficquality.google";
   const script = ["'self'", ADS_SCRIPT, usesQr && !exists("assets/vendor/qrcode.min.js") ? "https://cdnjs.cloudflare.com" : ""].filter(Boolean).join(" ");
-  const connect = ["'self'", ADS_CONNECT, p.scripts.some((s) => s.includes("ipdns")) ? IP_HOSTS : "", p.scripts.some((s) => /typing|gameboard/.test(s)) && SB_URL ? SB_URL : "", AN_ON ? AN_URL : ""].filter(Boolean).join(" ");
+  const connect = ["'self'", ADS_CONNECT, p.scripts.some((s) => s.includes("ipdns")) ? IP_HOSTS : "", p.scripts.some((s) => /typing|gameboard|downloader/.test(s)) && SB_URL ? SB_URL : "", AN_ON ? AN_URL : ""].filter(Boolean).join(" ");
   const csp = `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src ${ADS_FRAME}; connect-src ${connect}; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'`;
   return `<!doctype html>
 <html lang="${p.lang}">
@@ -177,7 +177,7 @@ function page(p, body, { wide = false, cls = "", extra = [] } = {}) {
 // ---------- home and hub ----------
 const GRAD = {
   pdf: ["#f87171", "#b91c1c"],
-  image: ["#f472b6", "#7e22ce"], text: ["#818cf8", "#3730a3"], security: ["#fb923c", "#dc2626"],
+  image: ["#f472b6", "#7e22ce"], download: ["#22d3ee", "#0e7490"], text: ["#818cf8", "#3730a3"], security: ["#fb923c", "#dc2626"],
   network: ["#38bdf8", "#1d4ed8"], utility: ["#2dd4bf", "#0f766e"], fin: ["#fbbf24", "#c2410c"],
   sport: ["#34d399", "#047857"], date: ["#fbbf24", "#b45309"], dev: ["#a78bfa", "#5b21b6"],
 };
@@ -231,7 +231,7 @@ const HOME_SEO = {
   },
 };
 const HUBS = { en: { pdf: "/pdf-tools/", image: "/image-tools/", text: "/text-tools/", security: "/security-tools/" }, id: {} };
-const HOME_RANK = { pdf: 0, image: 1, security: 2, text: 3, network: 4, utility: 5 };
+const HOME_RANK = { pdf: 0, image: 1, download: 1.5, security: 2, text: 3, network: 4, utility: 5 };
 
 function homeBody(lang) {
   const t = T[lang], S = HOME_SEO[lang];
@@ -246,7 +246,7 @@ function homeBody(lang) {
   const used = keys.filter((k) => list.some((x) => catsOf(x, t).includes(k)));
   // Site-map style: one block per category (primary category; Indonesian tools on the English home go to the "id" block).
   const grpKey = (x) => (lang === "en" && x.lang === "id" ? "id" : x.cats[0]);
-  const order = lang === "en" ? ["pdf", "image", "text", "security", "network", "utility", "id"] : Object.keys(t.cats);
+  const order = lang === "en" ? ["pdf", "image", "download", "text", "security", "network", "utility", "id"] : Object.keys(t.cats);
   const groups = order.map((k) => ({ k, items: list.filter((x) => grpKey(x) === k) })).filter((g) => g.items.length);
   const chips = `<button class="chip" type="button" data-cat="all" aria-pressed="true">${t.all}</button>` + used.map((k) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="false">${t.cats[k]}</button>`).join("");
   return `<section class="hero"><div class="pals" aria-hidden="true"><span class="pal p1"><i></i><i></i></span><span class="pal p2"><i></i><i></i></span><span class="pal p3"><i></i><i></i></span><span class="pal p4"><i></i><i></i></span></div><span class="hb-badge">${t.badge}</span><h1>${t.h1}</h1><p>${t.sub}</p>
