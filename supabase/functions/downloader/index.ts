@@ -1,6 +1,7 @@
 // Edge Function "downloader" for Boombastis (Instagram, X/Twitter, YouTube).
 //   POST /functions/v1/downloader   {url, platform}  -> {ok, platform, title, author, thumb, items:[{type,label,ext,href}]}
 //   GET  /functions/v1/downloader?dl=<signed token>  -> streams the file with "Content-Disposition: attachment"
+//   GET  /functions/v1/downloader                    -> {twitter, instagram, youtube} availability flags (the pages use it to show "coming soon")
 // Deploy with verify_jwt = false (the site calls it with a publishable key, which is not a JWT). Abuse control is done here:
 // per-visitor rate limit stored in public.bb_dl_log, signed short-lived download links, host allowlist.
 //
@@ -9,6 +10,7 @@
 //   COBALT_API_KEY  API key if your instance requires one
 //   SITE_ORIGIN     defaults to https://boombastis.gowithdme.com
 //   DL_SIGN_KEY     HMAC key for download links; defaults to the service role key
+// Instagram also works without Cobalt (keyless strategies in instagram.ts), but is best effort: Instagram may block this server.
 import { DlError, hostAllowed, parseUrl, resolve, safeName, signToken, verifyToken } from "./core.ts";
 import type { Platform } from "./core.ts";
 
@@ -63,12 +65,14 @@ async function sha(s: string) {
 }
 
 // ---- download proxy
+const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+const UP_HEADERS = (u: string): Record<string, string> => (/instagram|fbcdn/.test(new URL(u).hostname) ? { "User-Agent": BROWSER_UA, Referer: "https://www.instagram.com/" } : { "User-Agent": BROWSER_UA });
 async function proxy(req: Request, token: string): Promise<Response> {
   const t = await verifyToken(SIGN_KEY, token);
   if (!t || !hostAllowed(t.u, COBALT_HOST)) return json(req, { ok: false, error: "bad_link" }, 403);
   let up: Response;
   try {
-    up = await fetch(t.u, { redirect: "manual", headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", Referer: "https://www.instagram.com/" } });
+    up = await fetch(t.u, { redirect: "manual", headers: UP_HEADERS(t.u), signal: AbortSignal.timeout(140000) });
   } catch {
     return json(req, { ok: false, error: "upstream" }, 502);
   }
@@ -89,7 +93,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "GET") {
     const dl = url.searchParams.get("dl");
     if (dl) return proxy(req, dl);
-    return json(req, { ok: true, service: "boombastis-downloader", instagram: true, twitter: true, youtube: !!env.cobaltUrl });
+    return json(req, { ok: true, service: "boombastis-downloader", twitter: true, instagram: true, youtube: !!env.cobaltUrl });
   }
   if (req.method !== "POST") return json(req, { ok: false, error: "method" }, 405);
 
@@ -130,7 +134,8 @@ Deno.serve(async (req: Request) => {
   } catch (e) {
     const code = e instanceof DlError ? e.code : "upstream";
     const status = e instanceof DlError ? e.status : 502;
-    await log(parsed.platform, false, code.slice(0, 40), ipHash, country);
+    const detail = e instanceof DlError && e.detail ? ":" + e.detail : "";
+    await log(parsed.platform, false, (code + detail).slice(0, 60), ipHash, country);
     return json(req, { ok: false, error: code }, status);
   }
 });

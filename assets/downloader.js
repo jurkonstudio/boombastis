@@ -19,6 +19,7 @@
     unavailable: "This content is private, age-restricted, region-locked or no longer available. Only public content can be downloaded.",
     rate_limited: "Too many requests from your network. Wait a few minutes and try again.",
     not_configured: "This downloader is not switched on yet on the server. Please try again later.",
+    blocked: "Instagram is not letting our server read this post right now. Try again in a few minutes or try another link.",
     upstream: "The platform did not answer in time. Try again in a moment.",
     net: "Could not reach the server. Check your connection and try again.",
     off: "The downloader is not configured on this site yet."

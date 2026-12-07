@@ -1,5 +1,6 @@
 // Boombastis downloader: pure logic (no Deno APIs), so it can be tested with Node and a mocked fetch.
 // index.ts wires this to HTTP, rate limiting and the Supabase log table.
+import { igFallback } from "./instagram.ts";
 
 export type Platform = "instagram" | "twitter" | "youtube";
 export type Item = {
@@ -17,10 +18,12 @@ type F = typeof fetch;
 export class DlError extends Error {
   code: string;
   status: number;
-  constructor(code: string, status = 400) {
+  detail: string; // short diagnostic written to the log table only, never sent to visitors
+  constructor(code: string, status = 400, detail = "") {
     super(code);
     this.code = code;
     this.status = status;
+    this.detail = detail;
   }
 }
 
@@ -70,8 +73,11 @@ function heightFromUrl(u: string): number {
   return m ? Math.min(+m[1], +m[2]) : 0;
 }
 
-export async function resolveTwitter(p: Parsed, f: F): Promise<Result> {
-  const r = await f(`https://api.fxtwitter.com/${p.user || "i"}/status/${p.id}`, { headers: { "User-Agent": "BoombastisBot/1.0 (+https://boombastis.gowithdme.com)", Accept: "application/json" } });
+const BOT = { "User-Agent": "BoombastisBot/1.0 (+https://boombastis.gowithdme.com)", Accept: "application/json" };
+const tmo = () => AbortSignal.timeout(10000);
+
+async function fromFx(p: Parsed, f: F): Promise<Result> {
+  const r = await f(`https://api.fxtwitter.com/${p.user || "i"}/status/${p.id}`, { headers: BOT, signal: tmo() });
   if (r.status === 404) throw new DlError("not_found", 404);
   if (!r.ok) throw new DlError("upstream", 502);
   let j: any;
@@ -122,6 +128,61 @@ export async function resolveTwitter(p: Parsed, f: F): Promise<Result> {
   };
 }
 
+// Second source (vxtwitter) used when fxtwitter fails or has no media for the post.
+async function fromVx(p: Parsed, f: F): Promise<Result> {
+  const r = await f(`https://api.vxtwitter.com/${p.user || "i"}/status/${p.id}`, { headers: BOT, signal: tmo() });
+  if (r.status === 404) throw new DlError("not_found", 404);
+  if (!r.ok) throw new DlError("upstream", 502);
+  let j: any;
+  try {
+    j = await r.json();
+  } catch {
+    throw new DlError("upstream", 502);
+  }
+  const all: any[] = (j && Array.isArray(j.media_extended) && j.media_extended) || [];
+  const items: Item[] = [];
+  let thumb = "";
+  let n = 0;
+  for (const m of all) {
+    if (!m || typeof m.url !== "string" || !m.url.startsWith("https://")) continue;
+    n++;
+    if (m.type === "image") {
+      const base = m.url.split("?")[0];
+      const ext = (base.match(/\.(jpe?g|png|webp)$/i) || [, "jpg"])[1]!.toLowerCase().replace("jpeg", "jpg");
+      items.push({ type: "image", label: `Photo ${n}`, ext, url: base + "?name=orig", proxy: true });
+      thumb = thumb || base + "?name=small";
+    } else {
+      const hgt = heightFromUrl(m.url) || (m.size && m.size.height ? Math.min(m.size.height, m.size.width || m.size.height) : 0);
+      items.push({ type: "video", label: `${m.type === "gif" ? "GIF" : "Video"} ${n}${hgt ? ` · ${hgt}p` : ""} MP4`, ext: "mp4", url: m.url, proxy: true });
+      if (typeof m.thumbnail_url === "string" && m.thumbnail_url.startsWith("https://")) thumb = thumb || m.thumbnail_url;
+    }
+  }
+  if (!items.length) throw new DlError("no_media", 404);
+  return {
+    platform: "twitter",
+    title: String(j.text || "").replace(/\s+/g, " ").trim().slice(0, 200),
+    author: j.user_name ? `${j.user_name} (@${j.user_screen_name || p.user || ""})` : "",
+    thumb,
+    items: items.slice(0, 12),
+  };
+}
+
+export async function resolveTwitter(p: Parsed, f: F): Promise<Result> {
+  let e1: unknown;
+  try {
+    return await fromFx(p, f);
+  } catch (e) {
+    e1 = e;
+  }
+  try {
+    return await fromVx(p, f);
+  } catch (e2) {
+    // Prefer the "post has no media / not found" answer; otherwise report the upstream problem.
+    const a = e1 instanceof DlError ? e1 : null, b = e2 instanceof DlError ? e2 : null;
+    throw a && a.status === 404 ? a : b && b.status === 404 ? b : new DlError("upstream", 502);
+  }
+}
+
 // ---------------------------------------------------------------- Cobalt-compatible API (Instagram + YouTube)
 // Set the secrets COBALT_API_URL (and COBALT_API_KEY if your instance needs one). Self-hosting cobalt is the reliable way.
 type Cobalt = { status: "ok"; url: string; filename?: string } | { status: "picker"; picker: { type: string; url: string; thumb?: string }[] } | { status: "err"; code: string };
@@ -150,10 +211,11 @@ function needCobalt(env: Env) {
   if (!env.cobaltUrl) throw new DlError("not_configured", 503);
 }
 
+// Instagram: Cobalt first when configured; otherwise (or when Cobalt returns nothing) the keyless strategies in instagram.ts.
 export async function resolveInstagram(p: Parsed, env: Env, f: F): Promise<Result> {
   const page = `https://www.instagram.com/p/${p.id}/`;
   const items: Item[] = [];
-  let thumb = "";
+  let thumb = "", title = "Instagram post", author = "";
   if (env.cobaltUrl) {
     const c = await cobalt(env, f, { url: page, videoQuality: "max", filenameStyle: "basic" });
     if (c.status === "ok") {
@@ -166,40 +228,20 @@ export async function resolveInstagram(p: Parsed, env: Env, f: F): Promise<Resul
         items.push({ type: isVid ? "video" : "image", label: `${isVid ? "Video" : "Photo"} ${i + 1}`, ext: isVid ? "mp4" : "jpg", url: x.url, proxy: false });
       });
     } else if (c.code === "unavailable") throw new DlError("unavailable", 404);
-    else if (c.code === "not_configured") throw new DlError("not_configured", 503);
   }
   if (!items.length) {
-    // Best-effort fallback without any API: the public embed page. Datacenter IPs are often blocked by Instagram, so this may fail.
-    const e = await embed(p.id, f);
-    items.push(...e.items);
-    thumb = thumb || e.thumb;
-    if (!items.length && !env.cobaltUrl) throw new DlError("not_configured", 503);
+    const g = await igFallback(p.id, f);
+    items.push(...g.items);
+    thumb = thumb || g.thumb;
+    title = g.title || title;
+    author = g.author || author;
+    if (!items.length) {
+      const detail = g.seen.join(",");
+      if (g.seen.some((s) => s.endsWith("404"))) throw new DlError("unavailable", 404, detail);
+      throw new DlError("blocked", 502, detail);
+    }
   }
-  if (!items.length) throw new DlError("unavailable", 404);
-  return { platform: "instagram", title: "Instagram post", author: "", thumb, items };
-}
-
-// Parse JSON-escaped URLs inside the embed HTML ("https:\/\/...&...").
-function unesc(s: string): string {
-  return s.replace(/\\+u0026/g, "&").replace(/\\+u0025/g, "%").replace(/\\+\//g, "/").replace(/\\+$/g, "").replace(/&amp;/g, "&");
-}
-export async function embed(id: string, f: F): Promise<{ items: Item[]; thumb: string }> {
-  try {
-    const r = await f(`https://www.instagram.com/p/${id}/embed/captioned/`, { headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" } });
-    if (!r.ok) return { items: [], thumb: "" };
-    const html = await r.text();
-    const items: Item[] = [];
-    const vid = html.match(/video_url\\*"\s*:\s*\\*"((?:[^"\\]|\\.)*?)\\*"/);
-    const img = html.match(/display_url\\*"\s*:\s*\\*"((?:[^"\\]|\\.)*?)\\*"/) || html.match(/class="EmbeddedMediaImage"[^>]*src="([^"]+)"/);
-    const thumb = img ? unesc(img[1]) : "";
-    if (vid) {
-      const u = unesc(vid[1]);
-      if (u.startsWith("https://")) items.push({ type: "video", label: "Video MP4", ext: "mp4", url: u, proxy: true });
-    } else if (thumb.startsWith("https://")) items.push({ type: "image", label: "Photo", ext: "jpg", url: thumb, proxy: true });
-    return { items, thumb: thumb.startsWith("https://") ? thumb : "" };
-  } catch {
-    return { items: [], thumb: "" };
-  }
+  return { platform: "instagram", title, author, thumb, items };
 }
 
 export async function resolveYoutube(p: Parsed, env: Env, f: F): Promise<Result> {
