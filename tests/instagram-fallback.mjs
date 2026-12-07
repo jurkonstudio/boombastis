@@ -29,3 +29,10 @@ const f4=async()=>{throw new Error("x")}; const r4=await igFallback("ABCDE12",f4
 // 9) graphql
 const f5=async(u,o)=>{ if(o&&o.method==="POST") return R(JSON.stringify({data:{xdt_shortcode_media:{owner:{username:"u"},video_versions:[{url:"https://scontent.cdninstagram.com/v/g.mp4"}],image_versions2:{candidates:[{url:"https://scontent.cdninstagram.com/v/g.jpg"}]}}}}),200); return R("x",403)};
 const r5=await igFallback("ABCDE12",f5); ok("graphql", r5.items.length===1&&r5.items[0].url.endsWith("g.mp4"));
+// 10) photo post: OG preview is cropped -> media redirect gives the full image
+const ogImg='<meta property="og:image" content="https://scontent.cdninstagram.com/v/c0.135.1080.1080a/crop.jpg"><meta property="og:title" content="Kim on Instagram: hi">';
+const f6=async(u,o)=>{ if(u.includes("/embed/")) return R("x",403); if(u.includes("/media/?size=l")){const r=new Response(null,{status:302,headers:{location:"https://scontent.cdninstagram.com/v/full.jpg"}}); return r;} return R(ogImg,200,u)};
+const r6=await igFallback("ABCDE12",f6); ok("full image", r6.items[0].url.endsWith("full.jpg")&&r6.via==="ou"&&r6.author==="Kim");
+// 11) media redirect fails -> graphql -> else keep OG
+const f7=async(u,o)=>{ if(u.includes("/embed/")) return R("x",403); if(u.includes("/media/")) return R("x",404); if(o&&o.method==="POST") return R("{}",500); return R(ogImg,200,u)};
+const r7=await igFallback("ABCDE12",f7); ok("keep og", r7.via==="o"&&r7.items[0].url.endsWith("crop.jpg"));

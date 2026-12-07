@@ -10,7 +10,7 @@ export type Item = {
   url: string; // upstream URL
   proxy: boolean; // true: download through our signed proxy (forces "save as"); false: link directly
 };
-export type Result = { platform: Platform; title: string; author: string; thumb: string; items: Item[] };
+export type Result = { platform: Platform; title: string; author: string; thumb: string; items: Item[]; via?: string };
 export type Parsed = { platform: Platform; id: string; user?: string };
 export type Env = { cobaltUrl?: string; cobaltKey?: string };
 type F = typeof fetch;
@@ -215,7 +215,7 @@ function needCobalt(env: Env) {
 export async function resolveInstagram(p: Parsed, env: Env, f: F): Promise<Result> {
   const page = `https://www.instagram.com/p/${p.id}/`;
   const items: Item[] = [];
-  let thumb = "", title = "Instagram post", author = "";
+  let thumb = "", title = "Instagram post", author = "", via = "";
   if (env.cobaltUrl) {
     const c = await cobalt(env, f, { url: page, videoQuality: "max", filenameStyle: "basic" });
     if (c.status === "ok") {
@@ -235,13 +235,14 @@ export async function resolveInstagram(p: Parsed, env: Env, f: F): Promise<Resul
     thumb = thumb || g.thumb;
     title = g.title || title;
     author = g.author || author;
+    via = g.via;
     if (!items.length) {
       const detail = g.seen.join(",");
       if (g.seen.some((s) => s.endsWith("404"))) throw new DlError("unavailable", 404, detail);
       throw new DlError("blocked", 502, detail);
     }
   }
-  return { platform: "instagram", title, author, thumb, items };
+  return { platform: "instagram", title, author, thumb, items, via };
 }
 
 export async function resolveYoutube(p: Parsed, env: Env, f: F): Promise<Result> {

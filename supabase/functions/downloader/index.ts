@@ -129,7 +129,7 @@ Deno.serve(async (req: Request) => {
         return { type: it.type, label: it.label, ext: it.ext, href, direct: !it.proxy };
       }),
     );
-    await log(parsed.platform as Platform, true, null, ipHash, country);
+    await log(parsed.platform as Platform, true, r.via ? "via:" + r.via : null, ipHash, country);
     return json(req, { ok: true, platform: r.platform, title: r.title, author: r.author, thumb: r.thumb, items });
   } catch (e) {
     const code = e instanceof DlError ? e.code : "upstream";
