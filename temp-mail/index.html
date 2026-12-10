@@ -45,14 +45,20 @@
       <output id="addr" aria-live="polite">Generating…</output>
       <button id="bCopy" class="btn p" type="button" data-i18n="copy">Copy</button>
     </div>
-    <div class="tools">
+    <p class="sec" id="sec" hidden><span class="dot"></span><span id="secTxt"></span></p>
+    <div class="weak" id="weak" role="alert" hidden><span data-i18n="weak_msg">This name is short and easy to guess. Anyone who guesses it can read your codes.</span><button id="bSecure" class="btn p" type="button" data-i18n="use_secure">Use a secure address</button></div>
+    <button id="bMenu" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+    <div class="tools" id="tools">
       <button id="bNew" class="btn" type="button" data-i18n="btn_new">New</button>
-      <button id="bChange" class="btn" type="button" data-i18n="btn_change">Change</button>
       <button id="bRefresh" class="btn" type="button" data-i18n="btn_refresh">Refresh</button>
-      <button id="bAlert" class="btn" type="button" aria-pressed="true" data-i18n-title="alerts_title" title="Sound and vibration when a new email arrives">Alerts: on</button>
-      <button id="bQR" class="btn" type="button" data-i18n="btn_qr">QR code</button>
-      <button id="bInstall" class="btn" type="button" data-i18n="btn_install" hidden>Install app</button>
-      <button id="bClear" class="btn d" type="button" data-i18n="btn_clear">Clear</button>
+      <button id="bMore" class="btn more-btn" type="button" aria-expanded="false" aria-controls="moreBox" data-i18n="btn_more">More</button>
+      <div class="more" id="moreBox">
+        <button id="bChange" class="btn" type="button" data-i18n="btn_change">Change</button>
+        <button id="bAlert" class="btn" type="button" aria-pressed="true" data-i18n-title="alerts_title" title="Sound and vibration when a new email arrives">Alerts: on</button>
+        <button id="bQR" class="btn" type="button" data-i18n="btn_qr">QR code</button>
+        <button id="bInstall" class="btn" type="button" data-i18n="btn_install" hidden>Install app</button>
+        <button id="bClear" class="btn d" type="button" data-i18n="btn_clear">Clear</button>
+      </div>
     </div>
     <div class="meter" aria-label="Inbox limits">
       <span class="cnt"><b id="cnt">0</b> / <span id="cap">20</span> <span data-i18n="messages">messages</span></span>
@@ -135,8 +141,9 @@
     <h2 data-i18n="dlg_h">Change email</h2>
     <p data-i18n="dlg_p">Pick your own name (3-30 characters: a-z, 0-9, dot, dash, underscore).</p>
     <div class="inp"><input id="dlgName" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="myname" aria-label="Email name" data-i18n-ph="dlg_ph" data-i18n-aria="dlg_name_aria"><span id="dlgDomTxt">@mail.gowithdme.com</span><select id="dlgDom" aria-label="Email domain" data-i18n-aria="dlg_dom_aria" hidden></select></div>
+    <div class="rline"><button id="dlgRand" class="btn" type="button" data-i18n="rand">Random secure name</button><span id="dlgStr" class="str" aria-live="polite"></span></div>
     <div id="dlgErr" role="alert"></div>
-    <div class="row"><button id="dlgCancel" class="btn" type="button" data-i18n="cancel">Cancel</button><button class="btn p" type="submit" data-i18n="use_addr">Use this address</button></div>
+    <div class="row"><button id="dlgCancel" class="btn" type="button" data-i18n="cancel">Cancel</button><button id="dlgOk" class="btn p" type="submit" data-i18n="use_addr">Use this address</button></div>
   </form>
 </dialog>
 
@@ -166,9 +173,9 @@
 <div class="foot-col"><b>Site</b><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div>
 </div><p class="copy"><span class="copy-by">© 2026 <img class="studio-logo" src="/brand/gowithdme-text.png" alt="GoWithDME" width="249" height="36"></span><span class="copy-note">Your files and passwords never leave your browser.</span></p></footer>
 <script src="/assets/ui.js?v=d6461fc6"></script>
-<script src="/assets/tempmail-i18n.js?v=c9ad2417"></script>
+<script src="/assets/tempmail-i18n.js?v=54f84cd7"></script>
 <script src="/assets/tempmail-qr.js?v=964c4ef5"></script>
-<script src="/assets/tempmail.js?v=0a0da5b8"></script>
+<script src="/assets/tempmail.js?v=15e59e15"></script>
 <script src="/assets/sw-register.js?v=658aa63f"></script>
 <script src="/assets/an-config.js?v=8a7a5bc0"></script>
 <script src="/assets/track.js?v=8f312561"></script>

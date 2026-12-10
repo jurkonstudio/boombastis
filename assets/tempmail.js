@@ -43,7 +43,7 @@ function restore() {
 }
 function addr() { return st.local + "@" + st.dom; }
 function rnd() {
-  var c = "abcdefghjkmnpqrstuvwxyz23456789", a = new Uint8Array(10), s = "";
+  var c = "abcdefghjkmnpqrstuvwxyz23456789", a = new Uint8Array(12), s = "";
   (window.crypto || window.msCrypto).getRandomValues(a);
   for (var i = 0; i < a.length; i++) s += c[a[i] % c.length];
   return s;
@@ -383,6 +383,20 @@ function paintAddr() {
   var o = $("addr"); o.textContent = "";
   o.appendChild(document.createTextNode(st.local));
   o.appendChild(el("span", "", "@" + st.dom));
+  paintSec();
+}
+/* Kekuatan alamat: inbox bersifat publik, jadi nama yang mudah ditebak berarti kode OTP bisa dibaca orang lain. */
+function strength(v) {
+  if (v.length < 10) return 0;
+  if (v.length >= 12 && /[a-z]/.test(v) && /[0-9]/.test(v)) return 2;
+  return 1;
+}
+var SEC_KEY = ["sec_weak", "sec_fair", "sec_strong"], SEC_CLS = ["bad", "mid", "ok"];
+function paintSec() {
+  var lv = strength(st.local), p = $("sec");
+  p.hidden = false; p.className = "sec " + SEC_CLS[lv];
+  $("secTxt").textContent = T(SEC_KEY[lv]);
+  $("weak").hidden = lv !== 0;
 }
 function setAddr(local, dom) {
   st = { local: local, dom: dom || st.dom || DOMAIN, cut: 0, hid: [], read: [] };
@@ -493,6 +507,15 @@ function wake() {
 
 /* ---------- events ---------- */
 $("bCopy").onclick = function () { copy(addr(), T("t_addr")); };
+$("bSecure").onclick = function () { setAddr(rnd()); toast(T("t_new")); };
+if ($("bMenu")) $("bMenu").onclick = function () {
+  var o = !document.querySelector(".top").classList.contains("nav-open");
+  document.querySelector(".top").classList.toggle("nav-open", o); this.setAttribute("aria-expanded", o);
+};
+$("bMore").onclick = function () {
+  var o = !$("tools").classList.contains("open");
+  $("tools").classList.toggle("open", o); this.setAttribute("aria-expanded", o);
+};
 $("bNew").onclick = function () { setAddr(rnd()); toast(T("t_new")); };
 $("bRefresh").onclick = function () { load(); };
 $("bAlert").onclick = function () {
@@ -564,15 +587,26 @@ $("bChange").onclick = function () {
     if (NAME_RE.test(v)) setAddr(v); else if (v) toast(T("t_invalid"));
     return;
   }
-  $("dlgName").value = ""; $("dlgErr").textContent = "";
+  $("dlgName").value = ""; $("dlgErr").textContent = ""; weakAck = false; paintDlgStr(); paintOk();
   paintDomPick();
   dlg.showModal(); $("dlgName").focus();
 };
+var weakAck = false;
+function paintOk() { $("dlgOk").textContent = T(weakAck ? "use_anyway" : "use_addr"); }
+function paintDlgStr() {
+  var v = $("dlgName").value.trim().toLowerCase(), o = $("dlgStr");
+  if (!v) { o.textContent = ""; o.className = "str"; return; }
+  var lv = NAME_RE.test(v) ? strength(v) : 0;
+  o.textContent = T(SEC_KEY[lv]); o.className = "str " + SEC_CLS[lv];
+}
+$("dlgName").oninput = function () { weakAck = false; $("dlgErr").textContent = ""; paintDlgStr(); paintOk(); };
+$("dlgRand").onclick = function () { $("dlgName").value = rnd(); weakAck = false; $("dlgErr").textContent = ""; paintDlgStr(); paintOk(); };
 $("dlgCancel").onclick = function () { dlg.close(); };
 $("dlgForm").onsubmit = function (e) {
   e.preventDefault();
   var v = $("dlgName").value.trim().toLowerCase();
   if (!NAME_RE.test(v)) { $("dlgErr").textContent = T("err_name"); return; }
+  if (strength(v) === 0 && !weakAck) { weakAck = true; $("dlgErr").textContent = T("weak_warn"); paintOk(); return; }
   var pick = $("dlgDom"), dom = (!pick.hidden && DOMAINS.indexOf(pick.value) > -1) ? pick.value : st.dom;
   dlg.close(); setAddr(v, dom); toast(T("t_changed"));
 };
@@ -607,7 +641,7 @@ if ("serviceWorker" in navigator && ORIGIN === "") {
 }
 
 /* ---------- ganti bahasa ---------- */
-if (window.TM) window.TM.onChange = function () { paintAlert(); shown = null; renderList(); load(); };
+if (window.TM) window.TM.onChange = function () { paintAlert(); paintSec(); paintDlgStr(); paintOk(); shown = null; renderList(); load(); };
 
 /* ---------- start ---------- */
 setStat(T("stat_none"));

@@ -6,6 +6,10 @@ var KEY = "tm_lang_v1";
 
 var D = {};
 D.en = {
+  btn_more: "More", menu_aria: "Menu", rand: "Random secure name", use_secure: "Use a secure address", use_anyway: "Use anyway",
+  sec_weak: "Easy to guess", sec_fair: "Fairly secure", sec_strong: "Secure address",
+  weak_msg: "This name is short and easy to guess. Anyone who guesses it can read your codes.",
+  weak_warn: "Too easy to guess: anyone could read the codes sent here. Press Random for a secure name, or Use anyway to continue.",
   nav_guides: "Guides", nav_about: "About", nav_privacy: "Privacy", foot_privacy: "Privacy Policy", foot_contact: "Contact",
   foot_warn: "Do not use for banking / sensitive accounts.",
   lang_aria: "Language",
@@ -44,6 +48,10 @@ D.en = {
   err_name: "Use 3-30 characters: a-z, 0-9, dot, dash or underscore. Start and end with a letter or number.", t_changed: "Address changed"
 };
 D.id = {
+  btn_more: "Lainnya", menu_aria: "Menu", rand: "Nama acak yang aman", use_secure: "Pakai alamat aman", use_anyway: "Tetap pakai",
+  sec_weak: "Mudah ditebak", sec_fair: "Cukup aman", sec_strong: "Alamat aman",
+  weak_msg: "Nama ini pendek dan mudah ditebak. Siapa pun yang menebaknya bisa membaca kode Anda.",
+  weak_warn: "Terlalu mudah ditebak: orang lain bisa membaca kode yang masuk ke sini. Tekan Acak untuk nama aman, atau Tetap pakai untuk melanjutkan.",
   nav_guides: "Panduan", nav_about: "Tentang", nav_privacy: "Privasi", foot_privacy: "Kebijakan Privasi", foot_contact: "Kontak",
   foot_warn: "Jangan dipakai untuk akun bank / akun sensitif.",
   lang_aria: "Bahasa",
