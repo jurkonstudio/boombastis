@@ -1,0 +1,120 @@
+<!--meta {"url":"/temp-mail/","lang":"en","title":"Temp Mail: Free Disposable Email for OTP Codes | Boombastis","description":"Get a free temporary email address in seconds and receive OTP and verification codes. No sign-up, inbox clears itself after 24 hours.","og":"/og.png","ld":["{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Temp Mail\",\"url\":\"{{ORIGIN}}/temp-mail/\",\"applicationCategory\":\"UtilitiesApplication\",\"operatingSystem\":\"Any\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"},\"inLanguage\":\"en\"}","{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How does Temp Mail work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Copy the temporary address, use it on a signup form, then open the message here. Codes and verification links are picked out for you, and messages are deleted automatically.\"}},{\"@type\":\"Question\",\"name\":\"How long are emails kept?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Each address keeps a limited number of messages and removes them automatically about 24 hours after the latest one arrives.\"}},{\"@type\":\"Question\",\"name\":\"Can anyone read my inbox?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Anyone who knows your exact address can read its inbox, so never use Temp Mail for banking or other sensitive accounts.\"}}]}","{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Boombastis\",\"item\":\"{{ORIGIN}}/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Temp Mail\",\"item\":\"{{ORIGIN}}/temp-mail/\"}]}"],"scripts":["/assets/tempmail-i18n.js","/assets/tempmail-qr.js","/assets/tempmail.js"]}-->
+<section class="on" id="tm">
+<div class="tm-intro"><h1>Temp Mail</h1><p class="sub">Free disposable email for OTP and verification codes. No sign-up.</p><div class="acts"><select id="langSel" class="lang" data-i18n-aria="lang_aria" aria-label="Language"></select></div></div><div class="card addr" aria-label="Your temporary address">
+    <p class="lbl" data-i18n="addr_label">Your temporary address</p>
+    <div class="arow">
+      <output id="addr" aria-live="polite">Generating…</output>
+      <button id="bCopy" class="btn p" type="button" data-i18n="copy">Copy</button>
+    </div>
+    <div class="tools">
+      <button id="bNew" class="btn" type="button" data-i18n="btn_new">New</button>
+      <button id="bChange" class="btn" type="button" data-i18n="btn_change">Change</button>
+      <button id="bRefresh" class="btn" type="button" data-i18n="btn_refresh">Refresh</button>
+      <button id="bAlert" class="btn" type="button" aria-pressed="true" data-i18n-title="alerts_title" title="Sound and vibration when a new email arrives">Alerts: on</button>
+      <button id="bQR" class="btn" type="button" data-i18n="btn_qr">QR code</button>
+      <button id="bInstall" class="btn" type="button" data-i18n="btn_install" hidden>Install app</button>
+      <button id="bClear" class="btn d" type="button" data-i18n="btn_clear">Clear</button>
+    </div>
+    <div class="meter" aria-label="Inbox limits">
+      <span class="cnt"><b id="cnt">0</b> / <span id="cap">20</span> <span data-i18n="messages">messages</span></span>
+      <span class="track"><i id="bar"></i></span>
+      <span class="ttl" id="ttl">Auto-deletes after 24h</span>
+      <span class="live"><i></i><small id="stat" role="status">Not checked yet</small></span>
+    </div>
+  </div>
+
+  <div class="mail" id="mail">
+    <aside class="list" aria-label="Inbox">
+      <div class="find"><input id="q" type="search" placeholder="Search sender or subject" aria-label="Search inbox" data-i18n-ph="search_ph" data-i18n-aria="search_aria" autocomplete="off" spellcheck="false"></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by type">
+        <button class="on" data-c="" type="button"><span data-i18n="c_all">All</span> <b>0</b></button>
+        <button data-c="otp" type="button"><span data-i18n="c_otp">Codes</span> <b>0</b></button>
+        <button data-c="verify" type="button"><span data-i18n="c_verify">Verify</span> <b>0</b></button>
+        <button data-c="promo" type="button"><span data-i18n="c_promo">Promo</span> <b>0</b></button>
+        <button data-c="other" type="button"><span data-i18n="c_other">Other</span> <b>0</b></button>
+      </div>
+      <ul id="list"></ul>
+    </aside>
+
+    <article class="view" id="view" aria-live="polite">
+      <div class="empty" id="vEmpty">
+        <div>
+          <p><b data-i18n="empty_t">Select an email to read it</b></p>
+          <p data-i18n="empty_p">The inbox refreshes every 10 seconds. Codes and verification links are picked out for you.</p>
+          <p class="warn" data-i18n="empty_warn">Do not use for banking or sensitive accounts.</p>
+        </div>
+      </div>
+      <div class="msg" id="vBody" hidden>
+        <div class="mb">
+          <button id="bBack" class="btn" type="button" data-i18n="back">&larr; Back</button>
+          <span class="sp"></span>
+          <button id="vDel" class="btn d" type="button" data-i18n="del">Delete</button>
+        </div>
+        <h2 id="vSub"></h2>
+        <div class="who2">
+          <span class="av" id="vAv"></span>
+          <div><b id="vFrom"></b><small id="vMeta"></small></div>
+          <span class="tag" id="vTag"></span>
+        </div>
+        <p class="trust" id="vTrust" hidden></p>
+        <div class="codebox" id="vOtpBox" hidden>
+          <div><small data-i18n="otp_label">Verification code</small><code id="vOtpCode"></code></div>
+          <button id="vOtp" class="btn p" type="button" data-i18n="copy_code">Copy code</button>
+        </div>
+        <div class="goRow" id="vGoRow" hidden>
+          <a class="btn p go" id="vGo" href="#" target="_blank" rel="noopener noreferrer nofollow"></a>
+          <button class="btn" id="vGoCopy" type="button" data-i18n="copy_link" data-i18n-aria="copy_link" aria-label="Copy link">Copy link</button>
+        </div>
+        <div class="seg" id="vSeg" role="tablist" aria-label="Message view" hidden>
+          <button type="button" role="tab" data-v="rich" class="on" data-i18n="tab_msg">Message</button>
+          <button type="button" role="tab" data-v="text" data-i18n="tab_text">Plain text</button>
+        </div>
+        <div class="skel" id="vLoad" hidden><i></i><i></i><i></i><i></i></div>
+        <div class="err" id="vErr" hidden><p id="vErrT"></p><button class="btn" id="vRetry" type="button" data-i18n="retry">Try again</button></div>
+        <div class="imgbar" id="vImgBar" hidden><span data-i18n="img_note">Remote images are blocked so the sender cannot tell you opened this email.</span><button class="btn" id="vImgOn" type="button" data-i18n="show_img">Show images</button></div>
+        <div class="paper" id="vPaper" hidden><iframe id="vFrame" data-i18n-title="frame_title" title="Email content" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+        <pre id="vText" hidden></pre>
+        <p class="cut" id="vCut" data-i18n="cut_note" hidden>This message was long, so the end was shortened.</p>
+        <div class="lk" id="vLinksWrap" hidden>
+          <h3 data-i18n="links_h">Links in this email</h3>
+          <div id="vLinks"></div>
+        </div>
+        <div class="lk" id="vAttWrap" hidden>
+          <h3 data-i18n="att_h">Attachments</h3>
+          <ul class="atts" id="vAtts"></ul>
+          <p class="note" data-i18n="att_note">Small attachments (up to 5 files, about 1 MB each) are kept for as long as the message and can be downloaded here. Larger ones are only listed. Open attachments with care.</p>
+        </div>
+        <details class="dt" id="vDetails">
+          <summary data-i18n="details">Message details</summary>
+          <dl id="vDl"></dl>
+        </details>
+      </div>
+    </article>
+  </div>
+<dialog id="dlg">
+  <form id="dlgForm" method="dialog">
+    <h2 data-i18n="dlg_h">Change email</h2>
+    <p data-i18n="dlg_p">Pick your own name (3-30 characters: a-z, 0-9, dot, dash, underscore).</p>
+    <div class="inp"><input id="dlgName" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="myname" aria-label="Email name" data-i18n-ph="dlg_ph" data-i18n-aria="dlg_name_aria"><span id="dlgDomTxt">@mail.gowithdme.com</span><select id="dlgDom" aria-label="Email domain" data-i18n-aria="dlg_dom_aria" hidden></select></div>
+    <div id="dlgErr" role="alert"></div>
+    <div class="row"><button id="dlgCancel" class="btn" type="button" data-i18n="cancel">Cancel</button><button class="btn p" type="submit" data-i18n="use_addr">Use this address</button></div>
+  </form>
+</dialog>
+
+<dialog id="qrDlg" class="qr">
+  <h2 data-i18n="qr_h">QR code</h2>
+  <canvas id="qrCv" width="200" height="200" role="img" aria-label="QR code"></canvas>
+  <p class="qa" id="qrAddr"></p>
+  <p data-i18n="qr_p">Scan to copy this address to another device. Anyone who has the address can read its inbox.</p>
+  <p class="warn" id="qrErr" hidden data-i18n="qr_fail">This address is too long for a QR code.</p>
+  <div class="row"><a id="qrSave" class="btn" download="temp-mail-qr.png" href="#" data-i18n="qr_save">Save image</a><button id="qrClose" class="btn p" type="button" data-i18n="close">Close</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</section>
+<div class="about">
+<h2>About this tool</h2><p>Temp Mail gives you a throwaway email address you can use on signup forms, downloads and trials, so your real inbox stays free of spam. Messages that arrive are sorted into codes, verification links, promos and others, and one-time codes can be copied with a single tap.</p><p>Unlike most Boombastis tools, this one needs a server to receive email: incoming messages are held briefly on our mail worker and are deleted automatically. Nothing is kept after the time limit.</p>
+<p class="sub">Do not use for banking or sensitive accounts. Temp Mail &copy; <span id="yr">2026</span> GoWithDME.</p>
+<h2>How to use</h2><ol><li>Copy the address shown at the top, or press Change to pick your own name.</li><li>Paste it into the signup form of the service you are testing.</li><li>Wait a few seconds. The inbox refreshes by itself.</li><li>Open the message and copy the code or verification link.</li></ol>
+<h2>Frequently asked questions</h2><details><summary>How does Temp Mail work?</summary><p>Copy the temporary address, use it on a signup form, then open the message here. Codes and verification links are picked out for you, and messages are deleted automatically.</p></details><details><summary>How long are emails kept?</summary><p id="faqTtl">Each address keeps a limited number of messages and removes them automatically about 24 hours after the latest one arrives.</p></details><details><summary>Can anyone read my inbox?</summary><p>Anyone who knows your exact address can read its inbox, so never use Temp Mail for banking or other sensitive accounts.</p></details><details><summary>Why did my code not arrive?</summary><p>Some services block disposable email domains. Wait a minute, press Refresh, or press New and request the code again.</p></details>
+</div>
+<div class="related"><h2>Related tools</h2><div><a href="/password-generator/"><b>Password Generator</b><span>Strong random passwords, created on your device.</span></a><a href="/password-strength-checker/"><b>Password Strength Checker</b><span>Check how strong a password is.</span></a><a href="/uuid-generator/"><b>UUID Generator</b><span>Random and time-ordered unique IDs.</span></a></div></div>

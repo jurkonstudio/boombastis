@@ -86,6 +86,7 @@ const T = {
   },
 };
 const LEGAL = { en: ["/about/", "/privacy/", "/contact/"], id: ["/id/tentang/", "/id/privasi/", "/id/kontak/"] };
+const TM_API = "https://tempmail-inbox1.calvfinka.workers.dev"; // Worker Temp Mail (sama dengan ORIGIN di assets/tempmail.js)
 const IP_HOSTS = "https://api64.ipify.org https://ipwho.is https://cloudflare-dns.com https://dns.google";
 const QR_CDN = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
 
@@ -104,7 +105,7 @@ function head(p) {
   const ADS_CONNECT = "https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google";
   const ADS_FRAME = "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.google.com https://*.adtrafficquality.google";
   const script = ["'self'", ADS_SCRIPT, usesQr && !exists("assets/vendor/qrcode.min.js") ? "https://cdnjs.cloudflare.com" : ""].filter(Boolean).join(" ");
-  const connect = ["'self'", ADS_CONNECT, p.scripts.some((s) => s.includes("ipdns")) ? IP_HOSTS : "", p.scripts.some((s) => /typing|gameboard|downloader/.test(s)) && SB_URL ? SB_URL : "", AN_ON ? AN_URL : ""].filter(Boolean).join(" ");
+  const connect = ["'self'", ADS_CONNECT, p.scripts.some((s) => s.includes("ipdns")) ? IP_HOSTS : "", p.scripts.some((s) => /typing|gameboard|downloader/.test(s)) && SB_URL ? SB_URL : "", AN_ON ? AN_URL : "", p.scripts.some((s) => s.includes("tempmail")) ? TM_API : ""].filter(Boolean).join(" ");
   const csp = `default-src 'self'; script-src ${script}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src ${ADS_FRAME}; connect-src ${connect}; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'`;
   return `<!doctype html>
 <html lang="${p.lang}">

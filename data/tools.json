@@ -1,6 +1,17 @@
 {
  "tools": [
   {
+   "slug": "/temp-mail/",
+   "lang": "en",
+   "cats": [
+    "security",
+    "utility"
+   ],
+   "name": "Temp Mail",
+   "desc": "Free disposable email address for OTP and verification codes.",
+   "svg": "<svg width=\"30\" height=\"30\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"temp-mail\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"m4 8 8 6 8-6\"/></svg>"
+  },
+  {
    "slug": "/image-compressor/",
    "lang": "en",
    "cats": [
